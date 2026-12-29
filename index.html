@@ -155,6 +155,7 @@ ul.steps{padding:0}a{color:inherit;text-underline-offset:4px}
 .play .pb>p{animation:rise2 .7s calc(var(--d) + .75s) cubic-bezier(.2,.8,.2,1) both}.play .pb>.note{animation-delay:calc(var(--d) + 1.5s)}
 @keyframes up{from{transform:translateY(105%)}}@keyframes rise2{from{transform:translateY(14px);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.play .seal,.deal .seal{display:none}}
+.by{display:block;margin-top:2px;font-size:14px;font-weight:600;color:var(--c)}.nom .q+.q,.cap .by+q{margin-top:12px}
 </style></head><body><div id="app"></div>
 <script src="config.js"></script>
 <script>
@@ -528,6 +529,8 @@ function entries(w) {
   return out;
 }
 const winners = w => { const E = entries(w); return (L.res[w.id] || []).map(i => E[i]).filter(Boolean); };
+// Who wrote a comment: its own line, in bold colour, so it can't be read as part of the comment
+const by = (...x) => `<b class="by">— ${x.map(esc).join(' · ')}</b>`;
 const chips = (p, w) => w.star ? '' : p.by.length > 1 ? '<span class="who both">둘 다</span>' : `<span class="who">${esc(who(p.by[0]))}</span>`;
 async function begin() {
   app.innerHTML = '<main class="wrap hero" style="min-height:90dvh;align-content:center"><h1>커버를 준비하고 있어요</h1><p class="big" id="pc" style="font-size:40px"></p></main>';
@@ -557,7 +560,7 @@ function card(w, p, state, i) {
   const seal = `<span class="seal"><span class="big">${w.mode === 'reveal' && !w.star ? esc(p.by.map(who).join(' + ')) + '의 선택' : esc(w.ko)}</span><small>${state === 'shut' && host() ? '눌러서 공개' : ''}</small></span>`;
   const T = state === 'shut' && host() ? 'button' : 'div';
   return `<div class="win"><${T} ${T === 'button' ? `data-open="${i}"` : ''} class="rec ${state}"><span class="disc"></span>${cov(p, 600, w.kind)}${state === 'open' ? '' : seal}</${T}>
-    ${state === 'shut' ? '' : `<div class="cap"><h2>${esc(main(p, w.kind))}</h2><p>${esc(w.kind === 'song' ? [p.a, p.al].filter(Boolean).join(' · ') : sub(p, w.kind))}</p>${chips(p, w)}${f ? `<div class="stats">${f}</div>` : ''}${p.q.map(([b, t]) => `<q>${esc(t)}</q>${p.by.length > 1 ? `<span class="dim sm">${esc(who(b))}</span>` : ''}`).join('')}</div>`}</div>`;
+    ${state === 'shut' ? '' : `<div class="cap"><h2>${esc(main(p, w.kind))}</h2><p>${esc(w.kind === 'song' ? [p.a, p.al].filter(Boolean).join(' · ') : sub(p, w.kind))}</p>${chips(p, w)}${f ? `<div class="stats">${f}</div>` : ''}${p.q.map(([b, t]) => `<q>${esc(t)}</q>${p.by.length > 1 ? by(who(b)) : ''}`).join('')}</div>`}</div>`;
 }
 // Second place in a surprise award: a smaller strip that follows the winner on its own
 const facts = (w, p) => (w.fields || []).filter(x => p.v?.[x.k]).map(x => `${x.k === 'me' ? who(0) : x.k === 'fr' ? who(1) : x.l} ${p.v[x.k]}`).join(' · ');
@@ -572,7 +575,7 @@ function stage(w, play) {
   else {
     const get = id => winners(ALL.find(a => a.id === id)), champ = w.id === 'watch' ? get('aoty') : [], owner = w.id === 'aoty' ? get('watch') : [];
     body = `<div class="noms ${play === 'noms' ? 'deal' : ''}">${E.map((p, i) => { const out = champ.some(c => same(c, p, 'artist')), warn = owner.some(c => same(c, p, 'artist'));
-      return `<button class="nom" data-i="${i}" style="--d:${450 + i * 150}ms${out ? '' : ';opacity:1'}" aria-pressed="${L.sel.includes(i)}" ${out || !H ? 'disabled' : ''}>${play === 'noms' ? `<span class="peel">${cov(p, 300, w.kind)}<span class="seal"></span></span>` : cov(p, 300, w.kind)}<span class="nc">${chips(p, w)}<b style="display:block;line-height:1.3">${esc(main(p, w.kind))}</b><span class="dim sm">${esc(sub(p, w.kind))}</span>${out ? '<span class="q">올해의 앨범 수상자라 제외</span>' : ''}${warn ? '<span class="q">다음 앨범 주세요상 수상자예요. 고르면 그 상은 다시 정해야 해요.</span>' : ''}${p.q.map(([b, t]) => `<span class="q">“${esc(t)}”${p.by.length > 1 ? ` ${esc(who(b))}` : ''}</span>`).join('')}</span></button>`; }).join('')}</div>
+      return `<button class="nom" data-i="${i}" style="--d:${450 + i * 150}ms${out ? '' : ';opacity:1'}" aria-pressed="${L.sel.includes(i)}" ${out || !H ? 'disabled' : ''}>${play === 'noms' ? `<span class="peel">${cov(p, 300, w.kind)}<span class="seal"></span></span>` : cov(p, 300, w.kind)}<span class="nc">${chips(p, w)}<b style="display:block;line-height:1.3">${esc(main(p, w.kind))}</b><span class="dim sm">${esc(sub(p, w.kind))}</span>${out ? '<span class="q">올해의 앨범 수상자라 제외</span>' : ''}${warn ? '<span class="q">다음 앨범 주세요상 수상자예요. 고르면 그 상은 다시 정해야 해요.</span>' : ''}${p.q.map(([b, t]) => `<span class="q">“${esc(t)}”${p.by.length > 1 ? by(who(b)) : ''}</span>`).join('')}</span></button>`; }).join('')}</div>
       <p class="dim after">함께 이야기하고 수상작을 고르세요. 공동 수상이면 두 개를 고르면 돼요.</p>`;
     if (H) foot = `<button class="pri" id="fix" ${L.sel.length ? '' : 'disabled'}>${L.sel.length > 1 ? '공동 수상 확정' : '수상 확정'}</button>`;
   }
@@ -620,7 +623,7 @@ function cleanStats(s) {
     const two = (a, f) => [f(a[0]), f(a[1])], list = l => l.slice(0, 5).map(([t, n]) => [T(t), N(n)]), t = s.together, g = s.genres;
     return { sample: two(s.sample || [], Boolean), all: two(s.all, N), fresh: two(s.fresh, N), other: two(s.other, N), avg: two(s.avg, v => N(v, 5)), rated: two(s.rated || [0, 0], N),
       dist: two(s.dist, d => { if (d.length !== 10) throw 0; return d.map(v => N(v)); }), dec: two(s.dec, d => d.slice(0, 2).map(([y, n]) => [N(y, 2100), N(n)])), artists: two(s.artists, list),
-      genres: g ? { n: two(g.n, N), lands: g.lands ? two(g.lands, N) : null, top: two(g.top, list) } : null,
+      genres: g ? { est: !!g.est, n: two(g.n, N), lands: g.lands ? two(g.lands, N) : null, top: two(g.top, list) } : null,
       together: { sample: !!t.sample, n: N(t.n), both: N(t.both), fresh: N(t.fresh), book: N(t.book), loved: N(t.loved), perfect: N(t.perfect), same: N(t.same), near: N(t.near, 100), gap: N(t.gap, 5).toFixed(2), dec: N(t.dec, 2100), genre: T(t.genre) } };
   } catch { return null; }
 }
@@ -631,7 +634,7 @@ function opCards(s) {
     { q: '올해 누가 더 후했을까?', p: two(i => `${num(s.avg[i], '점', 2)}<p>올해 들은 앨범의 평균 별점</p>${hist(s.dist[i])}${s.rated[i] ? `<p class="note">별점을 매긴 ${nf(s.rated[i])}장 기준</p>` : ''}`) },
     { q: '올해 어느 시대를 가장 많이 들었을까?', p: two(i => s.dec[i].map(([y, n], k) => `<div class="dec" style="--w:${k ? 0 : 400}ms"><p>${mask(k ? '2위' : '1위')}</p><div class="nr">${mask(`<b class="num ${k ? 'two' : ''}" data-n="${y}" data-from="1900" data-w="${k ? 0 : 400}" data-plain>${y}</b><span class="unit">년대</span>`)}</div><p>${mask(n + '장')}</p></div>`).join('')) },
     { q: '올해 가장 많이 들은 아티스트는?', p: two(i => rows(s.artists[i], '장', true)) },
-    s.genres && { q: '올해 누가 더 넓게 들었을까?', p: two(i => `${num(s.genres.n[i], '개')}<p>올해 들은 장르 수</p>${rows(s.genres.top[i], '장', true)}${s.genres.lands ? `<p class="note">${s.genres.lands[i]}개 나라와 지역의 음악</p>` : ''}`) },
+    s.genres && { q: '올해 누가 더 넓게 들었을까?', p: two(i => `${num(s.genres.n[i], '개')}<p>올해 들은 장르 수${s.genres.est ? ' (추정)' : ''}</p>${rows(s.genres.top[i], '장', true)}${s.genres.lands ? `<p class="note">${s.genres.lands[i]}개 나라와 지역의 음악</p>` : ''}${s.genres.est ? '<p class="note">RYM 장르 분류를 기준으로 추정한 숫자</p>' : ''}`) },
     { q: '올해 우리는 얼마나 통했을까?', p: [
       { h: '함께 들은 앨범', sample: t.sample, body: `${num(t.n, '장')}${rows([['1001 앨범', t.book], ['2026년 신보', t.fresh], ['둘 다 4점 이상', t.loved], ['둘 다 만점', t.perfect]], '장')}` },
       { h: '별점까지 같은 앨범', sample: t.sample, body: `${num(t.same, '장')}${rows([['반 개 이내로 비슷', t.near + '%'], ['평균 별점 차이', t.gap + '점'], ['가장 잘 통한 시대', t.dec + '년대'], ['가장 잘 통한 장르', t.genre]], '')}<p class="note">둘 다 별점을 매긴 ${nf(t.both)}장 기준</p>` }] },
@@ -675,7 +678,7 @@ function results(tab = 'win') {
   app.innerHTML = `<div class="poster">${head}${bands(w => `<div class="tile">${art(w, 300)}<small>${esc(w.ko)}</small><p>${names(w)}</p></div>`)}</div>
     <main class="wrap" style="padding-bottom:50px"><h2 style="font-size:34px;margin:30px 0 16px">전체 기록</h2>${ALL.map(w => { const R = winners(w), rest = entries(w).filter(p => !R.some(r => same(r, p, w.kind)));
       const line = p => `${esc(main(p, w.kind))}${w.kind === 'artist' ? '' : ' · ' + esc(p.a)}`;
-      const notes = entries(w).flatMap(p => p.q.map(([b, t]) => `<p class="dim sm">“${esc(t)}” ${w.star ? '' : esc(who(b)) + ', '}${esc(main(p, w.kind))}</p>`)).join('');
+      const notes = entries(w).flatMap(p => p.q.map(([b, t]) => `<p class="dim sm">“${esc(t)}”${by(...(w.star ? [] : [who(b)]), main(p, w.kind))}</p>`)).join('');
       return `<div class="log ${w.s}"><div><h3>${esc(w.ko)}</h3><span class="dim sm">${esc(w.en)}</span></div><div><b>${R.map(line).join('<br>') || '수상작 없음'}</b>${rest.length ? `<p class="dim sm">${w.star ? '2위' : '다른 후보'}: ${rest.map(line).join(', ')}</p>` : ''}${notes}</div></div>`; }).join('')}
     ${offline ? '<p class="dim sm">연결이 안 돼서 이 기기에 저장된 결과를 보여 주고 있어요.</p>' : ''}</main>`;
   scrollTo(0, 0);
