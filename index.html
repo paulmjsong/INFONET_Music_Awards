@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2026 Personal Music Awards</title>
+<meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#19181b;--up:#26242a;--ink:#f7f4ee;--dim:#b9b4bd;--line:#47434d;--us:#ff6a45;--c1001:#7cc4ff;--y2026:#f2db78;--c:var(--us);--on:#19181b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,.big{font-family:"Black Han Sans","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;background:none;padding:0 14px;border-radius:6px;white-space:nowrap}
+.tile,.nom,.res,.rev,.empty,.rec{white-space:normal}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pri{background:var(--ink);color:var(--on);font-weight:600;padding:0 22px;min-height:52px}
+.sec{border:1.5px solid var(--line)}
+.link{text-decoration:underline;text-underline-offset:4px;color:var(--dim);padding:0 4px}
+input,textarea{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px;font-size:16px}
+textarea{resize:vertical}
+label{display:block;font-size:14px;color:var(--dim)}label>input{margin-top:4px;color:var(--ink)}
+.wrap{max-width:1120px;margin:auto;padding:0 max(18px,env(safe-area-inset-left))}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dim{color:var(--dim)}.sm{font-size:14px}.err{color:#ffb09c}
+.us{--c:var(--us)}.c1001{--c:var(--c1001)}.y2026{--c:var(--y2026)}
+/* covers */
+.cov{display:block;width:100%;aspect-ratio:1;background:var(--up);position:relative;overflow:hidden}
+.cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cov .alt{position:absolute;inset:0;padding:10%;background:var(--c);color:var(--on);font-size:13px;line-height:1.2;font-weight:600;overflow:hidden}
+.duo{display:grid;grid-template-columns:1fr 1fr;aspect-ratio:1;overflow:hidden}.duo .cov{aspect-ratio:auto;height:100%}
+/* intro */
+.hero{padding-block:44px 28px;display:grid;gap:28px}
+.hero h1{font-size:clamp(42px,11vw,84px)}
+.stack{display:flex;height:clamp(110px,26vw,220px)}
+.stack i{display:block;height:100%;aspect-ratio:1;margin-right:-7%;position:relative;background:var(--c);box-shadow:-6px 0 18px #0006}
+.stack i::after{content:"";position:absolute;z-index:-1;top:4%;right:-22%;height:92%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#19181b 5%,var(--c) 5.5% 17%,#0b0a0c 17.5% 100%)}
+.stack i{isolation:auto;z-index:0}
+.steps{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
+.steps>li{padding:22px 0;border-bottom:1.5px solid var(--line);display:grid;gap:12px}
+.steps h2{font-size:26px}.ok{color:var(--y2026);font-weight:600}
+/* ballot */
+.head{background:var(--c);color:var(--on);padding:18px 0 26px}
+.head .row{justify-content:space-between;font-weight:600;font-size:15px}
+.head h1{font-size:clamp(38px,10.5vw,68px);margin-top:14px}
+.head .en{font-size:20px;font-weight:600;margin:4px 0 12px}
+.head button{padding:0 4px}
+.dots{display:flex;gap:3px;padding:10px 0}
+.dots button{flex:1;padding:0;min-height:32px;border-radius:0;position:relative}
+.dots button::after{content:"";position:absolute;inset:12px 0;background:var(--line)}
+.dots .full::after{background:var(--c)}.dots [aria-current]::after{inset:7px 0;background:var(--ink)}
+.slot{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:16px 0;border-bottom:1.5px solid var(--line);align-items:start}
+.slot b,.res b{display:block;line-height:1.3}
+.empty{width:100%;text-align:start;padding:16px 0;border-radius:0;align-items:center;color:var(--dim)}
+.empty i{display:block;aspect-ratio:1;border:2px dashed var(--line)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:10px 0}
+.nav{position:sticky;bottom:0;background:var(--bg);padding:12px 0 max(12px,env(safe-area-inset-bottom));border-top:1.5px solid var(--line);z-index:2}
+.nav .row{justify-content:space-between;flex-wrap:nowrap}
+.hint{border:1.5px solid var(--c);padding:10px 14px;border-radius:6px;margin-top:14px;font-size:15px}
+/* review */
+.rev{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center;width:100%;text-align:start;padding:12px 0;border-bottom:1.5px solid var(--line);border-radius:0}
+.minis{display:flex;gap:4px}.minis .cov{width:46px}.minis .alt{font-size:0}
+/* dialog */
+dialog{border:0;padding:0;background:var(--up);color:var(--ink);width:min(760px,100vw);max-width:100vw;border-radius:10px}
+dialog::backdrop{background:#000a}
+dialog .in{padding:18px}
+#find{height:min(820px,100dvh);max-height:100dvh}
+#find .in{display:flex;flex-direction:column;height:100%;gap:12px}
+#res{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:18px 12px;align-content:start;align-items:start;grid-auto-rows:max-content;padding:4px}
+.res{padding:0;text-align:start;border-radius:0;display:block;font-size:15px}.res .cov{margin-bottom:6px}
+.form{display:grid;gap:12px}
+@media(max-width:600px){#find{width:100vw;height:100dvh;margin:0;border-radius:0}}
+/* board */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:14px}
+.bar h1{font-size:26px}
+.band{padding:18px 0 26px}.band h2{font-size:30px;color:var(--c);margin-bottom:14px}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:16px 12px;align-items:start}
+.tile{padding:0;border-radius:0;text-align:start;display:block}
+.seal{aspect-ratio:1;background:var(--c);color:var(--on);padding:9%;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;text-align:start;isolation:isolate}
+.seal::after{content:"";z-index:-1;position:absolute;right:-34%;bottom:-34%;width:80%;aspect-ratio:1;border-radius:50%;border:2px solid #19181b55;box-shadow:inset 0 0 0 9px var(--c),inset 0 0 0 11px #19181b44,inset 0 0 0 22px var(--c),inset 0 0 0 24px #19181b33}
+.seal .big{font-size:clamp(18px,2vw,25px);position:relative;z-index:1}.seal small{font-size:13px;line-height:1.25;font-weight:600}
+.tile p{font-size:14px;line-height:1.35;margin-top:7px}.tile p b{display:block}
+@media(hover:hover){.tile:hover .seal,.tile:hover .cov{transform:translateY(-4px)}.tile .seal,.tile .cov{transition:transform .15s}}
+@media(max-width:860px){.board{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.tile .seal small{display:none}}
+@media(max-width:860px){.seal .big{font-size:clamp(17px,4.9vw,30px)}}
+.tile .big.long{font-size:clamp(12.5px,1.45vw,18px)}
+@media(min-width:481px) and (max-width:860px){.tile .big.long{font-size:3.4vw}}
+/* stage */
+.stage{min-height:100dvh;display:flex;flex-direction:column}
+.stage .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding-block:10px 34px;text-align:center}
+.stage h1{font-size:clamp(40px,9vw,88px);color:var(--c)}
+.stage .en{font-size:clamp(18px,3vw,26px);font-weight:600;margin-top:6px}
+.noms{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 16px;width:100%;align-items:flex-start}
+.nom{width:min(190px,calc(50% - 8px));padding:0;border-radius:0;text-align:start;position:relative}
+.nom[aria-pressed=true] .cov{outline:5px solid var(--c);outline-offset:4px}
+.nom .q{font-size:14px;color:var(--dim);margin-top:4px}
+.who{display:inline-block;font-size:13px;font-weight:600;padding:1px 7px;margin:8px 4px 2px 0;border:1.5px solid var(--c);color:var(--c);border-radius:4px}
+.who.both{background:var(--c);color:var(--on)}
+.wins{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 90px;width:100%}
+.win{width:min(330px,62vw);text-align:start}.wins.two .win{width:min(270px,58vw)}
+.rec{position:relative;padding:0;display:block;width:100%;border-radius:0}
+.disc{position:absolute;top:3%;left:3%;width:94%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#19181b 3%,var(--ink) 3.4% 18%,var(--c) 18.4% 34%,#19181b66 34.4% 35%,var(--c) 35.4% 46%,#19181b66 46.4% 47%,var(--c) 47.4% 58%,#19181b66 58.4% 59%,var(--c) 59.4%);transform:translateX(26%)}
+.rec .cov{box-shadow:0 12px 40px #0009}
+.rec .seal{position:absolute;inset:0;z-index:2;aspect-ratio:auto}.rec .seal .big{font-size:32px}
+.rec.shut .disc{transform:none}.rec.shut .cov{visibility:hidden}
+.play .disc{animation:out .9s .65s cubic-bezier(.2,.8,.2,1) both}.play .seal{animation:lift .75s cubic-bezier(.6,0,.8,.4) both}.play+.cap{animation:fade .6s 1.1s both}
+@keyframes out{from{transform:none}}@keyframes lift{to{transform:translateY(-115%) rotate(-5deg);opacity:0;visibility:hidden}}@keyframes fade{from{opacity:0}}
+.cap{margin-top:16px}.cap h2{font-size:30px}.cap q{display:block;margin-top:8px;quotes:"“" "”"}
+.stats{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:12px}.stats .big{display:block;font-size:34px;color:var(--c)}.stats span{font-size:14px;color:var(--dim)}
+#count{position:fixed;inset:0;background:var(--c);color:var(--on);display:grid;place-items:center;z-index:9;font-size:min(56vw,420px)}
+@media(min-width:900px){.nom{width:calc((100% - 80px)/6)}}
+/* results */
+.poster .band{padding:8px 0 14px}.poster .head1{padding-block:26px 12px}.poster .head1 h1{font-size:clamp(38px,8vw,76px)}
+.poster .board{gap:14px 10px}.poster .tile{cursor:default}.poster .tile small{color:var(--c);font-weight:600;font-size:13px;display:block;line-height:1.25;margin-top:6px}.poster .tile p{margin-top:2px;font-size:13px}
+.log{border-top:1.5px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 24px}.log h3{font-size:20px;color:var(--c)}
+@media(max-width:600px){.log{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.play .seal{display:none}}
+#note{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--on);padding:10px 16px;border-radius:6px;font-size:15px;z-index:9;width:max-content;max-width:92vw}
+ul.steps{padding:0}a{color:inherit;text-underline-offset:4px}
+</style></head><body><div id="app"></div>
+<script src="config.js"></script>
+<script>
+// ---------- Awards (edit names, descriptions or limits here) ----------
+// kind: album | song | artist   max: picks per person   mode: reveal | vote
+const SECTIONS = {
+  us:    { ko: '우리끼리 Awards', en: 'Between Us' },
+  c1001: { ko: '1001 Albums Awards', en: '' },
+  y2026: { ko: '2026 Albums Awards', en: '' },
+};
+const AWARDS = [
+  { id: 'repeat',   s: 'us', ko: '단골손님상', en: 'On Repeat', d: '올해 가장 많이 들은 앨범', kind: 'album', max: 1, mode: 'reveal' },
+  { id: 'pitch',    s: 'us', ko: '영업 성공상', en: 'Best Sales Pitch', d: '상대방의 추천 덕분에 빠지게 된 앨범', kind: 'album', max: 1, mode: 'reveal' },
+  { id: 'grower',   s: 'us', ko: '다시 보니 선녀상', en: 'The Grower', d: '대화나 재청취 후 평가가 가장 올라간 앨범', kind: 'album', max: 1, mode: 'reveal' },
+  { id: 'aoty1001', s: 'c1001', ko: '올해의 1001 앨범', en: '1001 Album of the Year', d: '1001 프로젝트 최고의 앨범', kind: 'album', max: 3, mode: 'vote' },
+  { id: 'soty1001', s: 'c1001', ko: '올해의 1001 노래', en: '1001 Song of the Year', d: '1001 앨범 수록곡 중 최고의 한 곡', kind: 'song', max: 3, mode: 'vote' },
+  { id: 'gateway',  s: 'c1001', ko: '취향 개척상', en: 'Best Gateway Album', d: '새로운 장르를 파고들게 만든 앨범', kind: 'album', max: 3, mode: 'vote' },
+  { id: 'ahead',    s: 'c1001', ko: '시대 초월상', en: 'Ahead of Its Time', d: '2026년 신보라고 해도 믿을 앨범', kind: 'album', max: 3, mode: 'vote' },
+  { id: 'overrated',s: 'c1001', ko: '명반이라며요상', en: 'Most Overrated Classic', d: '듣기는 어렵지 않았지만 왜 명반인지 모르겠는 앨범', kind: 'album', max: 3, mode: 'vote' },
+  { id: 'toughest', s: 'c1001', ko: '고생하셨습니다상', en: 'Toughest Listen', d: '왜 명반인지는 알겠지만 끝까지 듣기 힘들었던 앨범', kind: 'album', max: 3, mode: 'vote' },
+  { id: 'aoty',     s: 'y2026', ko: '올해의 앨범', en: 'Album of the Year', d: '종합적으로 가장 훌륭했던 앨범', kind: 'album', max: 3, mode: 'vote' },
+  { id: 'soty',     s: 'y2026', ko: '올해의 노래', en: 'Song of the Year', d: '가장 인상 깊었던 단 한 곡', kind: 'song', max: 3, mode: 'vote' },
+  { id: 'watch',    s: 'y2026', ko: '다음 앨범 주세요상', en: 'One to Watch', d: '다음 앨범이 가장 기다려지는 아티스트 (올해의 앨범 수상자 제외)', kind: 'artist', max: 3, mode: 'vote' },
+  { id: 'under',    s: 'y2026', ko: '평론가님들 이게 왜요상', en: 'Most Underhyped', d: '평단의 평가는 낮았지만 나는 좋았던 앨범', kind: 'album', max: 3, mode: 'vote' },
+  { id: 'over',     s: 'y2026', ko: '평론가님들 잠깐만요상', en: 'Most Overhyped', d: '평단은 극찬했지만 나는 납득하기 어려웠던 앨범', kind: 'album', max: 3, mode: 'vote' },
+  { id: 'cover',    s: 'y2026', ko: '표지부터 예술이었상', en: 'Best Cover Art', d: '가장 인상적인 앨범 커버', kind: 'album', max: 3, mode: 'vote' },
+];
+
+// ---------- Helpers ----------
+const $ = (q, el = document) => el.querySelector(q);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
+};
+// Pick: t title, a artist, y year, g genre, al album (songs), c cover, n note, v extra values
+const main = (p, kind) => kind === 'artist' ? p.a : p.t;
+const sub = (p, kind) => kind === 'artist' ? p.t : [p.a, p.y].filter(Boolean).join(' · ');
+const norm = s => String(s || '').toLowerCase().normalize('NFKC')
+  .replace(/[([][^)\]]*(deluxe|remaster|expanded|edition|version|anniversary|bonus|reissue|mono|stereo)[^)\]]*[)\]]/g, '')
+  .replace(/ - (single|ep)$/, '').replace(/^the /, '').replace(/[^\p{L}\p{N}]/gu, '');
+const same = (x, y, kind) => norm(x.a) === norm(y.a) && (kind === 'artist' || norm(x.t) === norm(y.t));
+
+function coverUrl(c, size) {
+  if (!c) return '';
+  if (/^https:\/\/[\w.-]+\.mzstatic\.com\//.test(c)) return `${c}/${size}x${size}bb.jpg`;
+  if (c.startsWith('https://coverartarchive.org/')) return `${c}/front-${size > 250 ? 500 : 250}`;
+  return c;
+}
+const cov = (p, size = 300, kind) => `<span class="cov"><span class="alt">${esc(main(p, kind))}<br>${esc(p.a)}</span>${p.c ? `<img src="${esc(coverUrl(p.c, size))}" alt="" onerror="this.remove()">` : ''}</span>`;
+
+function cleanPick(p) {
+  const s = (v, n) => typeof v === 'string' || typeof v === 'number' ? String(v).slice(0, n) : '';
+  const c = s(p?.c, 400000), v = {};
+  for (const k in p?.v || {}) if (/^\w{1,10}$/.test(k)) v[k] = s(p.v[k], 20);
+  return { t: s(p?.t, 300), a: s(p?.a, 300), y: s(p?.y, 4), g: s(p?.g, 80), al: s(p?.al, 300), n: s(p?.n, 500),
+    c: /^https:\/\/|^data:image\/(jpeg|png|webp|svg\+xml)[;,]/.test(c) ? c : '', v };
+}
+function cleanPicks(picks, awards) {
+  const out = {};
+  for (const w of awards) if (Array.isArray(picks?.[w.id])) out[w.id] = picks[w.id].slice(0, w.max).map(cleanPick).filter(p => p.t || p.a);
+  return out;
+}
+
+// ---------- Search: Apple first (Korea, then US), MusicBrainz as backup ----------
+function jsonp(url) {
+  return new Promise((ok, no) => {
+    const n = 'cb' + Math.random().toString(36).slice(2), s = document.createElement('script');
+    const end = () => { clearTimeout(t); s.remove(); window[n] = () => {}; };
+    const t = setTimeout(() => { end(); no(Error('timeout')); }, 7000);
+    window[n] = d => { end(); ok(d); };
+    s.onerror = () => { end(); no(Error('blocked')); };
+    s.src = `${url}&callback=${n}`; document.head.append(s);
+  });
+}
+const calls = [];
+async function apple(term, song, country) {
+  const now = Date.now(); while (calls.length && now - calls[0] > 60000) calls.shift();
+  if (calls.length >= 18) throw Error('limit');
+  calls.push(now);
+  const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=${song ? 'song' : 'album'}&country=${country}&limit=24`;
+  let d;
+  try { d = await jsonp(url); } catch { const r = await fetch(url); if (!r.ok) throw Error('apple'); d = await r.json(); }
+  return (d.results || []).map(r => cleanPick({
+    t: song ? r.trackName : r.collectionName, a: r.artistName, al: song ? r.collectionName : '',
+    y: (r.releaseDate || '').slice(0, 4), g: r.primaryGenreName, c: (r.artworkUrl100 || '').replace(/\/\d+x\d+\w*\.\w+$/, ''),
+  })).filter(p => p.t);
+}
+async function musicbrainz(term, song) {
+  const q = term.replace(/[+\-&|!(){}[\]^"~*?:\\/]/g, ' ');
+  const r = await fetch(`https://musicbrainz.org/ws/2/${song ? 'recording' : 'release-group'}?query=${encodeURIComponent(q)}&fmt=json&limit=18`);
+  if (!r.ok) throw Error('mb');
+  const d = await r.json();
+  return (d['release-groups'] || d.recordings || []).map(x => {
+    const g = song ? x.releases?.[0]?.['release-group'] : x;
+    return cleanPick({ t: x.title, a: (x['artist-credit'] || []).map(c => c.name + (c.joinphrase || '')).join(''), al: song ? x.releases?.[0]?.title : '',
+      y: (x['first-release-date'] || '').slice(0, 4), g: '', c: g?.id ? `https://coverartarchive.org/release-group/${g.id}` : '' });
+  });
+}
+const uniq = list => list.filter((p, i) => list.findIndex(q => q.t === p.t && q.a === p.a && q.al === p.al) === i);
+const cache = {};
+async function search(term, song, mb) {
+  const key = [term, song, mb].join('|'); if (cache[key]) return cache[key];
+  let out = [], src = 'Apple Music';
+  if (!mb) try {
+    out = await apple(term, song, 'KR');
+    if (out.length < 6) out = uniq([...out, ...await apple(term, song, 'US').catch(() => [])]);
+  } catch (e) { if (e.message === 'limit') throw e; }
+  if (mb || !out.length) { out = await musicbrainz(term, song); src = 'MusicBrainz'; }
+  return cache[key] = { list: uniq(out), src };
+}
+
+// ---------- Search and manual entry window ----------
+document.body.insertAdjacentHTML('beforeend', `<dialog id="find" aria-label="앨범 찾기"><div class="in">
+  <div class="row" style="flex-wrap:nowrap"><input id="term" type="search" autocomplete="off" aria-label="검색어"><button id="fx" class="sec">닫기</button></div>
+  <p id="msg" class="dim sm" role="status"></p><div id="res"></div>
+  <form id="man" class="form" hidden>
+    <label><span id="lt">앨범 제목</span><input id="mt" maxlength="300"></label><label>아티스트<input id="ma" required maxlength="300"></label>
+    <label>발매 연도<input id="my" inputmode="numeric" maxlength="4"></label>
+    <label>커버 이미지 주소 (선택)<input id="mc" type="url" placeholder="https://"></label><label>또는 이미지 올리기<input id="mf" type="file" accept="image/*"></label>
+    <div class="row"><button class="pri">저장</button><button type="button" class="sec" id="mb0">검색으로</button></div></form>
+  <div class="row" id="alt"><button class="link" id="mbz">MusicBrainz에서 찾기</button><button class="link" id="mbtn">직접 입력</button></div></div></dialog>`);
+let fd = null, seq = 0, timer, found = [];
+function openFind(kind, done, edit) {
+  fd = { kind, done, edit, mb: false }; seq++; found = [];
+  $('#res').innerHTML = ''; $('#term').value = '';
+  $('#term').placeholder = { album: '앨범이나 아티스트', song: '노래나 아티스트', artist: '아티스트 (대표 앨범을 골라 주세요)' }[kind];
+  $('#msg').textContent = '두 글자 이상 입력하면 검색해요.';
+  manual(!!edit); $('#find').showModal(); if (!edit) $('#term').focus();
+}
+function manual(on) {
+  $('#man').hidden = !on; $('#res').hidden = $('#alt').hidden = $('#msg').hidden = on; $('#term').disabled = on;
+  $('#lt').textContent = fd.kind === 'song' ? '노래 제목' : '앨범 제목'; $('#mt').required = fd.kind !== 'artist';
+  if (on) { const p = fd.edit || {}; $('#mt').value = p.t || $('#term').value; $('#ma').value = p.a || ''; $('#my').value = p.y || ''; $('#mc').value = ''; $('#mf').value = ''; }
+}
+async function run() {
+  const term = $('#term').value.trim(), my = ++seq;
+  if (term.length < 2) { $('#res').innerHTML = ''; return; }
+  $('#msg').textContent = '찾는 중…';
+  try {
+    const r = await search(term, fd.kind === 'song', fd.mb); if (my !== seq) return;
+    found = r.list;
+    $('#msg').textContent = found.length ? `${r.src} 검색 결과 ${found.length}개` : '결과가 없어요. 영어 제목으로 찾거나 직접 입력해 보세요.';
+    $('#res').innerHTML = found.map((p, i) => `<button class="res" data-r="${i}">${cov(p, 300, fd.kind)}<b>${esc(main(p, fd.kind))}</b><span class="dim">${esc(sub(p, fd.kind))}</span></button>`).join('');
+    $('#res').scrollTop = 0;
+  } catch (e) {
+    if (my !== seq) return; $('#res').innerHTML = '';
+    if (e.message === 'limit') { clearTimeout(timer); timer = setTimeout(run, Math.max(1000, 60500 - (Date.now() - calls[0]))); }
+    $('#msg').textContent = e.message === 'limit' ? '검색을 빠르게 많이 했어요. 잠시 후 자동으로 다시 찾을게요.' : '검색에 연결하지 못했어요. 인터넷을 확인하거나 직접 입력해 주세요.';
+  }
+}
+const pickDone = p => { const f = fd; $('#find').close(); f.done(p); };
+$('#term').oninput = () => { fd.mb = false; clearTimeout(timer); timer = setTimeout(run, 650); };
+$('#term').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { clearTimeout(timer); run(); } };
+$('#fx').onclick = () => $('#find').close();
+$('#mbz').onclick = () => { fd.mb = true; run(); };
+$('#mbtn').onclick = () => manual(true);
+$('#mb0').onclick = () => { manual(false); $('#term').focus(); };
+$('#res').onclick = e => { const b = e.target.closest('[data-r]'); if (b) pickDone({ ...found[b.dataset.r], n: fd.edit?.n || '', v: fd.edit?.v || {} }); };
+async function shrink(file) {
+  const u = URL.createObjectURL(file), im = new Image();
+  try {
+    await new Promise((ok, no) => { im.onload = ok; im.onerror = () => no(Error('이미지를 열 수 없어요. JPG나 PNG로 올려 주세요.')); im.src = u; });
+    const s = Math.min(im.width, im.height), c = document.createElement('canvas'); c.width = c.height = 400;
+    c.getContext('2d').drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 400, 400);
+    return c.toDataURL('image/jpeg', .72);
+  } finally { URL.revokeObjectURL(u); }
+}
+$('#man').onsubmit = async e => {
+  e.preventDefault(); const o = fd.edit || {}, f = $('#mf').files[0]; let c = $('#mc').value.trim() || o.c || '';
+  try { if (f) c = await shrink(f); } catch (x) { return tell(x.message); }
+  pickDone(cleanPick({ ...o, t: $('#mt').value.trim(), a: $('#ma').value.trim(), y: $('#my').value.trim(), c }));
+};
+// Small message / confirm window
+document.body.insertAdjacentHTML('beforeend', '<dialog id="ask"><div class="in form"><p id="askt"></p><div class="row"><button class="pri" id="asky"></button><button class="sec" id="askn">취소</button></div></div></dialog>');
+function tell(text, yes, label = '확인') {
+  $('#askt').textContent = text; $('#asky').textContent = label; $('#askn').hidden = !yes;
+  $('#asky').onclick = () => { $('#ask').close(); yes?.(); }; $('#askn').onclick = () => $('#ask').close(); $('#ask').showModal();
+}
+
+// ---------- Ballot: one award per screen ----------
+// o: { el, awards, picks, save, home, finish }
+function ballot(o) {
+  let i = Math.max(0, o.awards.findIndex(w => !o.picks[w.id]?.length)); if (o.at != null) i = o.at;
+  const list = () => o.picks[o.awards[i].id] ||= [];
+  const clash = w => w.id === 'watch' && list().find(p => (o.picks.aoty || []).some(q => same(p, q, 'artist')));
+  const save = () => { if (!o.save()) tell('이 브라우저에 저장하지 못했어요. 시크릿 모드라면 일반 창에서 열어 주세요.'); };
+  function draw(top) {
+    const w = o.awards[i], L = list(), S = SECTIONS[w.s], x = clash(w);
+    const noun = { album: '앨범', song: '노래', artist: '아티스트' }[w.kind];
+    o.el.innerHTML = `<div class="${w.s}"><header class="head"><div class="wrap"><div class="row"><span>${esc(S.ko)}${w.star ? ' ★ 비밀' : ''}</span><button data-go="home">메뉴로</button></div>
+      <h1>${esc(w.ko)}</h1><p class="en">${esc(w.en)}</p><p>${esc(w.d)}</p></div></header>
+      <main class="wrap"><nav class="dots" aria-label="부문 이동">${o.awards.map((a, n) => `<button data-n="${n}" class="${a.s} ${o.picks[a.id]?.length ? 'full' : ''}" ${n === i ? 'aria-current="step"' : ''} aria-label="${esc(a.ko)}"></button>`).join('')}</nav>
+      ${L.map((p, n) => `<div class="slot">${cov(p, 300, w.kind)}<div><b>${esc(main(p, w.kind))}</b><span class="dim">${esc(sub(p, w.kind))}</span>
+        ${w.fields ? `<div class="vals">${w.fields.map(f => `<label>${esc(f.l)}<input id="v${n}${f.k}" data-v="${f.k}" data-p="${n}" inputmode="decimal" maxlength="12" value="${esc(p.v?.[f.k])}"></label>`).join('')}</div>` : ''}
+        <input id="n${n}" data-note="${n}" maxlength="500" style="margin-top:8px" placeholder="한마디 (선택)" aria-label="한마디" value="${esc(p.n)}">
+        <button class="link" data-edit="${n}">정보 수정</button> <button class="link" data-del="${n}">빼기</button></div></div>`).join('')}
+      ${L.length < w.max ? `<button class="slot empty" data-add><i></i><span>${noun} ${L.length ? '하나 더 추가' : '고르기'}${w.max > 1 ? `<br><span class="sm">${L.length}/${w.max}</span>` : ''}</span></button>` : ''}
+      ${x ? `<p class="hint">${esc(x.a)}: 올해의 앨범 후보이기도 해요. 올해의 앨범을 받으면 이 상에서는 빠져요.</p>` : ''}<div style="height:30px"></div></main>
+      <div class="nav"><div class="wrap row"><button class="sec" data-go="prev" ${i ? '' : 'disabled'}>이전</button><span class="dim">${i + 1} / ${o.awards.length}</span><button class="pri" data-go="next">${i === o.awards.length - 1 ? o.last || '검토하기' : '다음'}</button></div></div></div>`;
+    if (top) scrollTo(0, 0);
+  }
+  const go = n => { if (n >= o.awards.length) return o.finish(); i = Math.max(0, n); draw(true); };
+  o.el.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset, w = o.awards[i];
+    if (d.go === 'home') o.home(); else if (d.go) go(i + (d.go === 'next' ? 1 : -1));
+    else if (d.n) go(+d.n);
+    else if ('add' in d) openFind(w.kind, p => { if (list().some(q => same(p, q, w.kind))) return tell('이미 고른 후보예요.'); list().push(p); save(); draw(); });
+    else if (d.edit) openFind(w.kind, p => { list()[d.edit] = p; save(); draw(); }, list()[d.edit]);
+    else if (d.del) { list().splice(d.del, 1); save(); draw(); }
+  };
+  o.el.oninput = e => { const d = e.target.dataset; if (d.note) list()[d.note].n = e.target.value; else if (d.v) (list()[d.p].v ||= {})[d.v] = e.target.value; else return; save(); };
+  let x0, y0;
+  o.el.ontouchstart = e => { x0 = e.target.closest('input') ? null : e.touches[0].clientX; y0 = e.touches[0].clientY; };
+  o.el.ontouchend = e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 80 && Math.abs(dy) < 50 && (dx < 0 ? i < o.awards.length - 1 : i > 0)) go(i + (dx < 0 ? 1 : -1)); };
+  draw(true);
+}
+const quiet = el => { el.onclick = el.oninput = el.ontouchstart = el.ontouchend = null; };
+const review = (awards, picks) => awards.map((w, n) => `<button class="rev ${w.s}" data-at="${n}"><span><b>${esc(w.ko)}</b><br><span class="dim sm">${(picks[w.id] || []).map(p => esc(main(p, w.kind))).join(', ') || '아직 비어 있어요'}</span></span><span class="minis">${(picks[w.id] || []).map(p => cov(p, 300, w.kind)).join('')}</span></button>`).join('');
+const filled = (awards, picks) => awards.filter(w => picks[w.id]?.length).length;
+const STACK = '<div class="stack" aria-hidden="true"><i class="us"></i><i class="c1001"></i><i class="y2026"></i></div>';
+
+const app = $('#app'), demo = /[?&]demo\b/.test(location.search), CODE = 'ma26.code', PEND = 'ma26.pending';
+const URL_ = typeof SHEET_URL === 'string' ? SHEET_URL.trim() : '';
+let code = store.get(CODE) || '', V = null, L = null, draft = null, xdraft = null, at = null, ALL = AWARDS, STARS = [], timer2, offline = false;
+const host = () => V?.role === 'me';
+const FIELD = { me: ['me', '내 별점'], fr: ['fr', '친구 별점'], avg: ['avg', 'RYM 평균'], count: ['count', 'RYM 평가 수'] };
+const ERR = { code: '암호가 맞지 않아요.', setup: 'Code.gs의 암호 두 개를 서로 다르게 정한 뒤 새 버전으로 배포해 주세요.', closed: '시상식이 이미 시작돼서 바꿀 수 없어요.', missing: '두 사람 모두 제출해야 시작할 수 있어요.', net: '연결하지 못했어요. 인터넷을 확인하고 다시 해 주세요.', server: 'Google 시트에서 오류가 났어요. 잠시 후 다시 해 주세요.' };
+
+// ---------- Talking to the sheet ----------
+async function api(action, data = {}) {
+  let r;
+  try { r = await (await fetch(URL_, { method: 'POST', body: JSON.stringify({ code, action, ...data }) })).json(); } catch { throw Error('net'); }
+  if (r.error) throw Error(r.error); return r;
+}
+const why = e => ERR[e.message] || ERR.server;
+const DKEY = () => 'ma26.draft.' + V.role;
+function take(d) {
+  V = d; offline = false;
+  if (d.phase === 'open') { // after eraseEverything, forget this browser's trial picks as well
+    if (store.get('ma26.era') != null && store.get('ma26.era') !== d.era) { [DKEY(), 'ma26.x', PEND, 'ma26.results'].forEach(k => store.set(k, null)); draft = xdraft = null; }
+    store.set('ma26.era', d.era);
+  }
+  STARS = (d.surprise || []).map(a => ({ id: String(a.id).replace(/\W/g, ''), s: 'us', star: true, ko: String(a.ko || ''), en: String(a.en || ''), d: String(a.d || ''), kind: 'album', max: 1, mode: 'reveal', fields: (a.fields || []).filter(k => FIELD[k]).map(k => ({ k, l: FIELD[k][1] })) }));
+  ALL = [...STARS, ...AWARDS];
+  if (d.phase === 'open') {
+    if (!draft) {
+      const loc = store.get(DKEY()), srv = d.mine;
+      const use = loc && (!srv || (loc.at || 0) >= (srv.at || 0)) ? loc : srv || {};
+      draft = { name: String(use.name || '').slice(0, 20), picks: cleanPicks(use.picks, AWARDS), at: use.at || 0 };
+    }
+    if (host() && !xdraft) xdraft = cleanPicks(store.get('ma26.x') || d.surprisePicks, STARS);
+  } else {
+    const p = d.picks || {}; V.picks = { me: cleanPicks(p.me, AWARDS), fr: cleanPicks(p.fr, AWARDS), x: cleanPicks(p.x, STARS) };
+    const l = d.live || {}, o = x => x && typeof x === 'object' ? x : {};
+    L = { cur: l.cur || null, step: o(l.step), op: o(l.op), res: o(l.res), sel: Array.isArray(l.sel) ? l.sel : [] };
+    if (d.phase === 'done' && !demo) store.set('ma26.results', d);
+  }
+}
+async function refresh(first) {
+  try {
+    const d = await api('view', first ? {} : { rev: V?.rev }); if (d.same) return;
+    const was = V, old = L; take(d);
+    if (first && host() && V.phase === 'live') { const p = store.get(PEND); if (p) { L = p; push(); } }
+    if (first || was.phase !== V.phase) { if (V.phase !== was?.phase && was) location.hash = ''; route(); }
+    else if (V.phase === 'open') { if (!location.hash || location.hash === '#home') home(); }
+    else if (V.phase === 'live' && !host()) follow(old);
+  } catch (e) {
+    if (!first) return;
+    if (e.message === 'code') { store.set(CODE, ''); return gate(why(e)); }
+    const c = store.get('ma26.results'); if (c && e.message === 'net') { take(c); offline = true; return route(); }
+    gate(why(e));
+  }
+}
+// Your device runs the ceremony. The other screen checks for changes every few seconds.
+function tick() {
+  clearTimeout(timer2); const live = V?.phase === 'live' && !host(), idle = V?.phase === 'open';
+  timer2 = setTimeout(async () => { if (!document.hidden && !demo && (live || idle)) await refresh(); tick(); }, live ? 2500 : 9000);
+}
+let busy = false, dirty = false;
+async function push() {
+  if (demo) return; dirty = true; store.set(PEND, L); if (busy) return; busy = true;
+  while (dirty) {
+    dirty = false;
+    try { await api('live', { live: L }); note(''); if (!dirty) store.set(PEND, null); }
+    catch (e) { if (e.message === 'closed') { store.set(PEND, null); break; } note('저장이 늦어지고 있어요. 자동으로 다시 시도할게요.'); dirty = true; await new Promise(r => setTimeout(r, 4000)); }
+  }
+  busy = false;
+}
+const settled = async () => { while (busy) await new Promise(r => setTimeout(r, 200)); };
+function note(t) { let n = $('#note'); if (!n) { n = document.createElement('p'); n.id = 'note'; n.setAttribute('role', 'status'); document.body.append(n); } n.textContent = t; n.hidden = !t; }
+
+// ---------- Which page to show ----------
+function route() {
+  quiet(app); app.onclick = null; const h = location.hash.slice(1);
+  if (!V) return gate();
+  if (V.phase === 'done') return results();
+  if (V.phase === 'live') {
+    if (host()) { const id = h.startsWith('award-') ? h.slice(6) : null, w = ALL.find(a => a.id === id);
+      if ((w ? id : null) !== L.cur) { L.cur = w ? id : null; L.sel = []; if (w && w.mode === 'reveal') L.step[id] = 1; push(); }
+      w ? stage(w) : board(); scrollTo(0, 0);
+    } else mirror();
+    return;
+  }
+  const menu = () => location.hash = 'home';
+  if (h === 'ballot') { ballot({ el: app, awards: AWARDS, picks: draft.picks, at, home: menu, finish: () => location.hash = 'review', save: () => { draft.at = Date.now(); return store.set(DKEY(), draft); } }); at = null; }
+  else if (h === 'secret' && host() && STARS.length) { ballot({ el: app, awards: STARS, picks: xdraft, at: 0, last: '저장하기', home: menu, finish: saveSecret, save: () => store.set('ma26.x', xdraft) }); }
+  else if (h === 'review') rev(); else home();
+}
+function gate(msg) {
+  const set = /^https:\/\/|^http:\/\/127/.test(URL_);
+  app.innerHTML = `<main class="wrap"><section class="hero"><h1>2026<br>Personal Music Awards</h1>${STACK}
+    ${set ? `<form id="gf" class="form" style="max-width:340px"><label>암호<input id="pc0" type="password" autocomplete="current-password" required></label><button class="pri">들어가기</button><p id="gm" class="err" role="status">${esc(msg || '')}</p></form>` : '<p>아직 Google 시트가 연결되지 않았어요. config.js에 웹 앱 주소를 붙여넣어 주세요.</p><p><a href="?demo">샘플로 시상식 체험하기</a></p>'}</section></main>`;
+  if (set) $('#gf').onsubmit = async e => { e.preventDefault(); const b = $('#gf button'); code = $('#pc0').value.trim(); b.disabled = true; b.textContent = '확인하는 중…';
+    try { take(await api('view')); store.set(CODE, code); location.hash = ''; route(); } catch (x) { gate(why(x)); } };
+}
+const status = (i, label) => i ? `<p class="ok">${esc(label)}: 제출 완료 (${i.n}/${AWARDS.length}개 부문)</p>` : `<p class="dim">${esc(label)}: 아직 제출 전</p>`;
+function home() {
+  if (document.activeElement?.id === 'name') return;
+  const n = filled(AWARDS, draft.picks), sub1 = V[V.role], other = host() ? V.fr : V.me, xs = host() ? filled(STARS, xdraft) : 0, ready = V.me && V.fr;
+  const changed = sub1 && V.mine && draft.at > (V.mine.at || 0);
+  app.innerHTML = `<main class="wrap"><section class="hero"><h1>2026<br>Personal Music Awards</h1>${STACK}</section><ul class="steps">
+    <li><h2>내 투표</h2><label style="max-width:340px">이름<input id="name" maxlength="20" autocomplete="nickname" value="${esc(draft.name)}"></label>
+      ${changed ? '<p class="err">제출한 뒤에 바꾼 내용이 있어요. 다시 제출해야 반영돼요.</p>' : status(sub1, '나')}<p class="dim">${n}/${AWARDS.length}개 부문을 채웠어요. 시상식이 시작되기 전까지 고칠 수 있어요.</p>
+      <div class="row"><button class="pri" id="mine">${n ? '이어서 하기' : '투표하기'}</button>${n ? '<button class="sec" id="rv">검토하고 제출</button>' : ''}</div></li>
+    ${host() && STARS.length ? `<li><h2>비밀 부문</h2><p class="dim">${xs}/${STARS.length}개를 채웠어요. 친구에게는 이 메뉴가 보이지 않아요.</p><div><button class="sec" id="sx">비밀 부문 채우기</button></div></li>` : ''}
+    <li><h2>시상식</h2>${status(other, other?.name || '친구')}
+      ${host() ? `<p class="dim">${ready ? '시작하면 두 투표가 마감돼요.' : '두 사람 모두 제출하면 시작할 수 있어요.'}</p><div><button class="pri" id="start" ${ready ? '' : 'disabled'}>시상식 시작</button></div>` : '<p class="dim">두 투표가 모두 모이면 시상식이 시작되고, 이 화면이 자동으로 바뀌어요.</p>'}</li></ul>
+    <div style="padding:16px 0 40px"><button class="link sm" id="out">이 기기에서 나가기</button></div></main>`;
+  const on = (id, f) => { const e = $('#' + id); if (e) e.onclick = f; };
+  $('#name').oninput = e => { draft.name = e.target.value; draft.at = Date.now(); store.set(DKEY(), draft); };
+  const named = h => () => { if (!draft.name.trim()) { $('#name').focus(); return tell('이름을 먼저 적어 주세요.'); } location.hash = h; };
+  on('mine', named('ballot')); on('rv', named('review')); on('sx', () => location.hash = 'secret');
+  on('out', () => { store.set(CODE, ''); code = ''; V = null; draft = xdraft = null; route(); });
+  on('start', () => tell([changed && '내 투표에 다시 제출하지 않은 변경이 있어요.', xs < STARS.length && `비밀 부문 ${STARS.length - xs}개가 비어 있어요.`, '두 투표를 마감하고 시작할까요?'].filter(Boolean).join(' '), begin, '시작하기'));
+}
+function rev() {
+  const left = AWARDS.length - filled(AWARDS, draft.picks);
+  app.innerHTML = `<main class="wrap"><section class="hero" style="padding-bottom:12px"><h1 style="font-size:46px">검토하기</h1><p>${left ? `아직 ${left}개 부문이 비어 있어요. 비워 둔 채로 제출해도 돼요.` : '모든 부문을 채웠어요.'} 고치려면 부문을 누르세요.</p></section>${review(AWARDS, draft.picks)}
+    <div class="row" style="padding:26px 0 50px"><button class="pri" id="send">제출하기</button><button class="sec" id="hm">메뉴로</button></div></main>`;
+  app.onclick = e => { const b = e.target.closest('[data-at]'); if (b) { at = +b.dataset.at; location.hash = 'ballot'; } };
+  $('#hm').onclick = () => location.hash = 'home';
+  $('#send').onclick = async e => { const b = e.target; b.disabled = true; b.textContent = '제출하는 중…'; draft.at ||= Date.now();
+    try { take(await api('submit', { name: draft.name.trim(), picks: draft.picks, at: draft.at })); location.hash = 'home'; tell('제출했어요. 시상식 전까지는 고치고 다시 제출할 수 있어요.'); }
+    catch (x) { b.disabled = false; b.textContent = '제출하기'; tell(why(x)); } };
+  scrollTo(0, 0);
+}
+async function saveSecret() {
+  try { take(await api('surprise', { picks: xdraft })); store.set('ma26.x', null); location.hash = 'home'; tell('비밀 부문을 저장했어요.'); } catch (x) { tell(why(x)); }
+}
+
+// ---------- Ceremony ----------
+const who = i => (i ? V.fr?.name : V.me?.name) || (i ? '친구' : '나');
+const done = w => !!L.res[w.id], nDone = () => ALL.filter(done).length;
+// Both people's picks for an award, with matching ones merged. q keeps each person's note.
+function entries(w) {
+  const src = w.star ? [V.picks.x] : [V.picks.me, V.picks.fr], out = [];
+  src.forEach((s, i) => (s[w.id] || []).forEach(p => {
+    const m = out.find(x => same(x, p, w.kind));
+    if (m) { if (!m.by.includes(i)) m.by.push(i); if (p.n) m.q.push([i, p.n]); m.c ||= p.c; } else out.push({ ...p, by: [i], q: p.n ? [[i, p.n]] : [] });
+  }));
+  return out;
+}
+const winners = w => { const E = entries(w); return (L.res[w.id] || []).map(i => E[i]).filter(Boolean); };
+const chips = (p, w) => w.star ? '' : p.by.length > 1 ? '<span class="who both">둘 다</span>' : `<span class="who">${esc(who(p.by[0]))}</span>`;
+async function begin() {
+  app.innerHTML = '<main class="wrap hero" style="min-height:90dvh;align-content:center"><h1>커버를 준비하고 있어요</h1><p class="big" id="pc" style="font-size:40px"></p></main>';
+  try { take(await api('start')); store.set(PEND, null); } catch (x) { route(); return tell(why(x)); }
+  const urls = [...new Set(ALL.flatMap(entries).flatMap(p => p.c ? [coverUrl(p.c, 600), coverUrl(p.c, 300)] : []))]; let k = 0;
+  const one = u => new Promise(r => { const i = new Image(), t = setTimeout(r, 12000); i.onload = i.onerror = () => { clearTimeout(t); r(); }; i.src = u; }).then(() => { const e = $('#pc'); if (e) e.textContent = `${++k} / ${urls.length}`; });
+  const q = [...urls]; await Promise.all(Array.from({ length: 6 }, async () => { while (q.length) await one(q.shift()); }));
+  location.hash === '#board' ? route() : location.hash = 'board';
+}
+const art = (w, size) => { const r = winners(w); return !r.length ? '<span class="cov"><span class="alt">수상작 없음</span></span>' : r.length > 1 ? `<span class="duo">${r.map(p => cov(p, size, w.kind)).join('')}</span>` : cov(r[0], size, w.kind); };
+const names = w => winners(w).map(p => esc(main(p, w.kind))).join(' / ') || '수상작 없음';
+const bands = f => Object.entries(SECTIONS).map(([k, S]) => `<section class="band ${k}"><div class="wrap"><h2>${esc(S.ko)}</h2><div class="board">${ALL.filter(w => w.s === k).map(f).join('')}</div></div></section>`).join('');
+function board() {
+  const n = nDone(), T = host() ? 'button' : 'div';
+  app.innerHTML = `<div class="wrap bar"><h1>2026 시상식</h1><div class="row"><span class="dim">${n} / ${ALL.length}</span>${host() && n === ALL.length ? '<button class="pri" id="fin">시상식 마치기</button>' : ''}</div></div>${host() ? '' : '<p class="wrap dim sm">봉투가 열리면 이 화면도 따라 바뀌어요.</p>'}` +
+    bands(w => `<${T} class="tile" data-w="${w.id}">${done(w) ? `${art(w, 300)}<p><b>${esc(w.ko)}</b><span class="dim">${names(w)}</span></p>` : `<span class="seal"><span class="big ${w.ko.split(' ').some(x => x.length > 6) ? 'long' : ''}">${esc(w.ko)}</span><small>${esc(w.en)}</small></span>`}</${T}>`);
+  app.onclick = host() ? e => { const b = e.target.closest('[data-w]'); if (b) location.hash = 'award-' + b.dataset.w; } : null;
+  if ($('#fin')) $('#fin').onclick = () => tell('시상식을 마칠까요? 이제부터 이 사이트에는 결과 페이지만 보여요.', async () => {
+    if (demo) { V.phase = 'done'; return route(); }
+    note('결과를 저장하는 중…');
+    try { await settled(); take(await api('finish', { live: L })); note(''); location.hash = ''; route(); } catch (x) { note(''); tell(why(x)); }
+  }, '마치기');
+}
+function card(w, p, state, i) {
+  const f = w.fields?.filter(x => p.v?.[x.k]).map(x => `<div><b class="big">${esc(p.v[x.k])}</b><span>${esc(x.k === 'me' ? who(0) : x.k === 'fr' ? who(1) : x.l)}</span></div>`).join('');
+  const seal = `<span class="seal"><span class="big">${w.mode === 'reveal' && !w.star ? esc(p.by.map(who).join(' + ')) + '의 선택' : esc(w.ko)}</span><small>${state === 'shut' && host() ? '눌러서 공개' : ''}</small></span>`;
+  const T = state === 'shut' && host() ? 'button' : 'div';
+  return `<div class="win"><${T} ${T === 'button' ? `data-open="${i}"` : ''} class="rec ${state}"><span class="disc"></span>${cov(p, 600, w.kind)}${state === 'open' ? '' : seal}</${T}>
+    ${state === 'shut' ? '' : `<div class="cap"><h2>${esc(main(p, w.kind))}</h2><p>${esc(w.kind === 'song' ? [p.a, p.al].filter(Boolean).join(' · ') : sub(p, w.kind))}</p>${chips(p, w)}${f ? `<div class="stats">${f}</div>` : ''}${p.q.map(([b, t]) => `<q>${esc(t)}</q>${w.star ? '' : `<span class="dim sm">${esc(who(b))}</span>`}`).join('')}</div>`}</div>`;
+}
+function stage(w, play) {
+  const E = entries(w), fin = done(w), H = host(), op = L.op[w.id] || []; let body, foot = '';
+  if (!E.length) body = `<p>후보가 없는 부문이에요.</p>${fin || !H ? '' : '<button class="pri" id="skip">수상작 없음으로 넘어가기</button>'}`;
+  else if (w.mode === 'reveal') body = `<div class="wins ${E.length > 1 ? 'two' : ''}">${E.map((p, i) => card(w, p, op[i] ? (play === i ? 'play' : 'open') : 'shut', i)).join('')}</div>`;
+  else if (fin) { const W = winners(w); body = `<div class="wins ${W.length > 1 ? 'two' : ''}">${W.map(p => card(w, p, play === 'all' ? 'play' : 'open')).join('')}</div>`; if (H) foot = '<button class="link" id="again">다시 정하기</button>'; }
+  else if (!L.step[w.id]) body = H ? `<button class="pri" id="show">후보 ${E.length}${{ album: '장', song: '곡', artist: '팀' }[w.kind]} 공개</button>` : '';
+  else {
+    const get = id => winners(ALL.find(a => a.id === id)), champ = w.id === 'watch' ? get('aoty') : [], owner = w.id === 'aoty' ? get('watch') : [];
+    body = `<div class="noms">${E.map((p, i) => { const out = champ.some(c => same(c, p, 'artist')), warn = owner.some(c => same(c, p, 'artist'));
+      return `<button class="nom" data-i="${i}" aria-pressed="${L.sel.includes(i)}" ${out || !H ? 'disabled' : ''} ${out ? '' : 'style="opacity:1"'}>${cov(p, 300, w.kind)}${chips(p, w)}<b style="display:block;line-height:1.3">${esc(main(p, w.kind))}</b><span class="dim sm">${esc(sub(p, w.kind))}</span>${out ? '<p class="q">올해의 앨범 수상자라 제외</p>' : ''}${warn ? '<p class="q">다음 앨범 주세요상 수상자예요. 고르면 그 상은 다시 정해야 해요.</p>' : ''}${p.q.map(([, t]) => `<p class="q">“${esc(t)}”</p>`).join('')}</button>`; }).join('')}</div>
+      <p class="dim">함께 이야기하고 수상작을 고르세요. 공동 수상이면 두 개를 고르면 돼요.</p>`;
+    if (H) foot = `<button class="pri" id="fix" ${L.sel.length ? '' : 'disabled'}>${L.sel.length > 1 ? '공동 수상 확정' : '수상 확정'}</button>`;
+  }
+  app.innerHTML = `<div class="stage ${w.s}"><div class="wrap bar" style="width:100%">${H ? '<button class="link" id="back">보드로</button>' : '<span></span>'}<span class="dim">${esc(SECTIONS[w.s].ko)}</span></div>
+    <main class="wrap mid" style="width:100%"><div><h1>${esc(w.ko)}</h1><p class="en">${esc(w.en)}</p><p class="dim">${esc(w.d)}</p></div>${body}<div class="row" style="justify-content:center">${foot}</div></main></div>`;
+  app.onclick = !H ? null : e => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (b.id === 'back') location.hash = 'board';
+    else if (b.id === 'show') { L.step[w.id] = 1; push(); stage(w); }
+    else if (b.id === 'skip') { L.res[w.id] = []; push(); location.hash = 'board'; }
+    else if (d.open) { const o = E.map((_, i) => op[i] || +d.open === i ? 1 : 0); L.op[w.id] = o; if (o.every(Boolean)) L.res[w.id] = E.map((_, i) => i); push(); stage(w, +d.open); }
+    else if (d.i) { const i = +d.i; L.sel = L.sel.includes(i) ? L.sel.filter(x => x !== i) : [...L.sel, i].slice(-2); const y = scrollY; push(); stage(w); scrollTo(0, y); $(`[data-i="${i}"]`).focus({ preventScroll: true }); }
+    else if (b.id === 'again') { delete L.res[w.id]; L.sel = []; L.step[w.id] = 1; push(); stage(w); }
+    else if (b.id === 'fix') { const W = L.sel.map(i => E[i]); L.res[w.id] = L.sel; L.sel = [];
+      if (w.id === 'aoty' && winners(ALL.find(a => a.id === 'watch')).some(c => W.some(p => same(c, p, 'artist')))) { delete L.res.watch; L.step.watch = 1; }
+      push(); stage(w, 'all'); scrollTo(0, 0); }
+  };
+}
+// The other screen: shows whatever your device has open
+function mirror(play) { const w = ALL.find(a => a.id === L.cur); w ? stage(w, play) : board(); }
+function follow(old) {
+  const id = L.cur; if (id !== old?.cur) { mirror(); return scrollTo(0, 0); }
+  const a = L.op[id] || [], b = old.op[id] || [], i = a.findIndex((x, k) => x && !b[k]);
+  mirror(i >= 0 ? i : L.res[id] && !old.res[id] ? 'all' : undefined);
+}
+function results() {
+  app.innerHTML = `<div class="poster"><header class="wrap head1"><h1>2026 Personal Music Awards</h1><p class="dim">${esc(who(0))} × ${esc(who(1))}</p></header>${bands(w => `<div class="tile">${art(w, 300)}<small>${esc(w.ko)}</small><p>${names(w)}</p></div>`)}</div>
+    <main class="wrap" style="padding-bottom:50px"><h2 style="font-size:34px;margin:30px 0 16px">전체 기록</h2>${ALL.map(w => { const R = winners(w), rest = entries(w).filter(p => !R.some(r => same(r, p, w.kind)));
+      const line = p => `${esc(main(p, w.kind))}${w.kind === 'artist' ? '' : ' · ' + esc(p.a)}`;
+      const notes = entries(w).flatMap(p => p.q.map(([b, t]) => `<p class="dim sm">“${esc(t)}” ${w.star ? '' : esc(who(b)) + ', '}${esc(main(p, w.kind))}</p>`)).join('');
+      return `<div class="log ${w.s}"><div><h3>${esc(w.ko)}</h3><span class="dim sm">${esc(w.en)}</span></div><div><b>${R.map(line).join('<br>') || '수상작 없음'}</b>${rest.length ? `<p class="dim sm">다른 후보: ${rest.map(line).join(', ')}</p>` : ''}${notes}</div></div>`; }).join('')}
+    ${offline ? '<p class="dim sm">연결이 안 돼서 이 기기에 저장된 결과를 보여 주고 있어요.</p>' : ''}</main>`;
+  scrollTo(0, 0);
+}
+// Invented albums with drawn covers, so the ceremony can be tried without real picks
+function demoView() {
+  const N = ['종이 등대|Paper Lighthouse', '느린 엘리베이터|Soft Machinery Club', '귤과 전파|미온', 'Night Laundry|The Corner Sinks', '모래시계 라디오|한여름밤', 'Ghost Escalator|Velvet Ladder', '북쪽 수영장|Northpool', 'Tin Garden|Oda Marsh', '새벽 세 시의 식물|초록불', 'Second Umbrella|Paul & the Weather', '유리 버스|Glass Bus', 'Borrowed Moons|Ines Calloway'];
+  const C = ['#e4572e', '#2e86ab', '#f3a712', '#a8327e', '#3d5a80', '#d8d2c4', '#5b8e7d', '#c33149', '#f5cb5c', '#4a4e69', '#ee9b9b', '#1d7874'];
+  const alb = i => { i %= 12; const [t, a] = N[i].split('|'), x = C[i], y = C[(i * 5 + 3) % 12], sh = [`<circle cx="100" cy="110" r="62" fill="${y}"/>`, `<path d="M0 150 L70 60 L120 120 L160 80 L200 150V200H0z" fill="${y}"/>`, `<path d="M30 30h140v36H30zM30 84h140v36H30zM30 138h140v36H30z" fill="${y}"/>`, `<path d="M100 20 180 180H20z" fill="${y}"/>`][i % 4];
+    return { t, a, y: String(1966 + i * 5), c: 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="${x}"/>${sh}</svg>`), n: '', v: {} }; };
+  const X = [1, 2, 3].map(i => ({ id: 'x' + i, ko: `비밀 부문 ${i}`, en: `Surprise ${i}`, d: '여기에는 Google 시트에 적어 둔 부문이 나와요', fields: ['me', 'fr'] })), me = {}, fr = {}, x = {};
+  AWARDS.forEach((w, k) => { me[w.id] = Array.from({ length: w.max }, (_, j) => alb(k + 3 + j * 3)); fr[w.id] = Array.from({ length: w.max }, (_, j) => alb(k + 3 + j * 4 + (w.max > 1 ? 0 : 5))); if (w.s === 'y2026') [me, fr].forEach(p => p[w.id].forEach(q => q.y = '2026')); });
+  X.forEach((w, k) => x[w.id] = [{ ...alb(k), v: { me: '4.5', fr: '2.0' } }]);
+  me.aoty1001[0].n = '첫 곡부터 끝까지 한 번도 안 넘겼다'; fr.repeat[0].n = '출근길마다 들었음';
+  return { role: 'me', phase: 'live', rev: 1, me: { name: '나' }, fr: { name: '친구' }, surprise: X, picks: { me, fr, x }, live: {} };
+}
+addEventListener('hashchange', route);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && V && !demo && V.phase !== 'done' && !(host() && V.phase === 'live')) refresh(); });
+if (demo) { take(demoView()); route(); }
+else if (code && URL_) { app.innerHTML = '<main class="wrap hero"><p>불러오는 중…</p></main>'; refresh(true).then(tick); }
+else { gate(); tick(); }
+</script></body></html>
