@@ -430,7 +430,7 @@ function route() {
 }
 function gate(msg) {
   const set = /^https:\/\/|^http:\/\/127/.test(URL_);
-  app.innerHTML = `<main class="wrap"><section class="hero"><h1>2026<br>Personal Music Awards</h1>${STACK}
+  app.innerHTML = `<main class="wrap"><section class="hero"><h1>2026<br>INFONET Music Awards</h1>${STACK}
     ${set ? `<form id="gf" class="form" style="max-width:340px"><label>암호<input id="pc0" type="password" autocomplete="current-password" required></label><button class="pri">들어가기</button><p id="gm" class="err" role="status">${esc(msg || '')}</p></form>` : '<p>아직 Google 시트가 연결되지 않았어요. config.js에 웹 앱 주소를 붙여넣어 주세요.</p><p><a href="?demo">샘플로 시상식 체험하기</a></p>'}</section></main>`;
   if (set) $('#gf').onsubmit = async e => { e.preventDefault(); const b = $('#gf button'); code = $('#pc0').value.trim(); b.disabled = true; b.textContent = '확인하는 중…';
     try { take(await api('view')); store.set(CODE, code); location.hash = ''; route(); } catch (x) { gate(why(x)); } };
@@ -440,7 +440,7 @@ function home() {
   if (document.activeElement?.id === 'name') return;
   const n = filled(AWARDS, draft.picks), sub1 = V[V.role], other = host() ? V.fr : V.me, xs = host() ? filled(STARS, xdraft) : 0, ready = V.me && V.fr;
   const changed = sub1 && V.mine && draft.at > (V.mine.at || 0);
-  app.innerHTML = `<main class="wrap"><section class="hero"><h1>2026<br>Personal Music Awards</h1>${STACK}</section><ul class="steps">
+  app.innerHTML = `<main class="wrap"><section class="hero"><h1>2026<br>INFONET Music Awards</h1>${STACK}</section><ul class="steps">
     <li><h2>내 투표</h2><label style="max-width:340px">이름<input id="name" maxlength="20" autocomplete="nickname" value="${esc(draft.name)}"></label>
       ${changed ? '<p class="err">제출한 뒤에 바꾼 내용이 있어요. 다시 제출해야 반영돼요.</p>' : status(sub1, '나')}<p class="dim">${n}/${AWARDS.length}개 부문을 채웠어요. 시상식이 시작되기 전까지 고칠 수 있어요.</p>
       <div class="row"><button class="pri" id="mine">${n ? '이어서 하기' : '투표하기'}</button>${n ? '<button class="sec" id="rv">검토하고 제출</button>' : ''}</div></li>
@@ -549,7 +549,7 @@ function follow(old) {
   mirror(i >= 0 ? i : L.res[id] && !old.res[id] ? 'all' : undefined);
 }
 function results() {
-  app.innerHTML = `<div class="poster"><header class="wrap head1"><h1>2026 Personal Music Awards</h1><p class="dim">${esc(who(0))} × ${esc(who(1))}</p></header>${bands(w => `<div class="tile">${art(w, 300)}<small>${esc(w.ko)}</small><p>${names(w)}</p></div>`)}</div>
+  app.innerHTML = `<div class="poster"><header class="wrap head1"><h1>2026 INFONET Music Awards</h1><p class="dim">${esc(who(0))} × ${esc(who(1))}</p></header>${bands(w => `<div class="tile">${art(w, 300)}<small>${esc(w.ko)}</small><p>${names(w)}</p></div>`)}</div>
     <main class="wrap" style="padding-bottom:50px"><h2 style="font-size:34px;margin:30px 0 16px">전체 기록</h2>${ALL.map(w => { const R = winners(w), rest = entries(w).filter(p => !R.some(r => same(r, p, w.kind)));
       const line = p => `${esc(main(p, w.kind))}${w.kind === 'artist' ? '' : ' · ' + esc(p.a)}`;
       const notes = entries(w).flatMap(p => p.q.map(([b, t]) => `<p class="dim sm">“${esc(t)}” ${w.star ? '' : esc(who(b)) + ', '}${esc(main(p, w.kind))}</p>`)).join('');
