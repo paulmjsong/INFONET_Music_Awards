@@ -115,9 +115,46 @@ dialog .in{padding:18px}
 .poster .board{gap:14px 10px}.poster .tile{cursor:default}.poster .tile small{color:var(--c);font-weight:600;font-size:13px;display:block;line-height:1.25;margin-top:6px}.poster .tile p{margin-top:2px;font-size:13px}
 .log{border-top:1.5px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 24px}.log h3{font-size:20px;color:var(--c)}
 @media(max-width:600px){.log{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.play .seal{display:none}}
+
 #note{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--on);padding:10px 16px;border-radius:6px;font-size:15px;z-index:9;width:max-content;max-width:92vw}
 ul.steps{padding:0}a{color:inherit;text-underline-offset:4px}
+
+/* runner-up and nominee reveal */
+.runner{display:grid;grid-template-columns:112px 1fr;gap:16px;width:min(420px,100%);text-align:start;align-items:center;border-top:1.5px solid var(--line);padding-top:20px}.runner b,.runner span{display:block}.runner .who{display:inline-block;margin:0 0 4px}.runner .cov{display:block}
+.runner.wait{visibility:hidden}.runner.enter{animation:rise .7s 1.2s cubic-bezier(.2,.7,.2,1) both}
+.starbox{display:grid;gap:26px;justify-items:center;width:100%}@media(min-width:1200px){.starbox{position:relative;width:330px}.runner{position:absolute;left:calc(100% + 120px);top:0;width:250px;grid-template-columns:1fr;border:0;padding:0;margin-top:150px}.runner .cov{width:150px}}
+.peel{display:block;position:relative}.peel .seal{position:absolute;inset:0;aspect-ratio:auto}.nc{display:block}.nom .q{display:block}
+.deal .nom{animation:rise .6s var(--d) cubic-bezier(.2,.8,.2,1) both}.deal .peel .seal{animation:lift .7s calc(var(--d) + .5s) cubic-bezier(.6,0,.8,.4) both}.deal .nc{animation:fade .5s calc(var(--d) + 1.1s) both}
+.deal~.after,.deal~.row{animation:fade .6s 2.4s both}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+/* opening */
+.slide h1{color:var(--ink);font-size:clamp(50px,min(11vw,14vh),124px);line-height:1}.slide .names{font-size:clamp(18px,2.6vw,26px);font-weight:600}.slide .mid{gap:30px}.slide .mid>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.slide .mid>*:nth-child(2){animation-delay:.25s}.slide .mid>*:nth-child(3){animation-delay:.5s}.slide .mid>*:nth-child(4){animation-delay:.75s}
+.slide .stack{margin-inline-end:4%}.fill{background:var(--c);color:var(--on)}.fill h1{color:var(--on)}.fill .pri{background:var(--on);color:var(--ink)}
+.opn h1{color:var(--ink);font-size:clamp(34px,7vw,68px)}
+.pans{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:900px;text-align:start}
+.pan{position:relative;border-top:8px solid var(--c);background:var(--up);padding:16px clamp(12px,2.4vw,26px) 48px;min-height:300px}
+.pan h2{font-size:clamp(17px,2.4vw,24px);color:var(--c)}.pan p{font-size:14px;color:var(--dim);line-height:1.45}.pb{margin-top:14px}
+.tag{position:absolute;left:clamp(12px,2.4vw,26px);bottom:12px;font-size:13px;color:var(--dim);border:1.5px dashed var(--line);border-radius:4px;padding:0 6px}
+.num{font-family:"Black Han Sans","Apple SD Gothic Neo",sans-serif;font-weight:400;line-height:1.05}.num{font-size:clamp(46px,8.4vw,88px)}.num.two{font-size:clamp(35px,6vw,62px)}.nr{white-space:nowrap}.unit{margin-inline-start:4px;font-weight:600}.gap{height:16px}.pan .note{margin-top:14px;font-size:13px}
+.pan>.seal{position:absolute;inset:-8px 0 0;aspect-ratio:auto;z-index:2;padding:18px}.pan>.seal .big{font-size:clamp(17px,2.4vw,24px)}.pan>.seal .qm{font-size:clamp(90px,17vw,170px);line-height:.8;align-self:center;margin-bottom:16%}
+.pan:not(.play):has(>.seal)>:not(.seal){visibility:hidden}
+.pan.play>.seal{animation:lift .75s var(--d) cubic-bezier(.6,0,.8,.4) both}
+.hist{display:flex;align-items:flex-end;gap:3px;height:96px;margin-top:16px}.hist i{flex:1;background:var(--c)}.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+.play .hist i{animation:grow .7s calc(var(--d) + .6s) cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}@keyframes grow{from{transform:scaleY(0)}}
+.rank{margin:12px 0 0;padding:0;list-style:none;counter-reset:r}.rank li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1.5px solid var(--line);line-height:1.3}.rank li b{margin-inline-start:auto;color:var(--c);max-width:100%;text-align:end}.rank.tight li b{white-space:nowrap}
+.opall{padding-bottom:50px}.opall h1{font-size:clamp(36px,7vw,64px);margin:34px 0 24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:30px 26px;margin-bottom:30px}.grid h3{font-size:22px;margin-bottom:10px}.grid .pan{min-height:0;height:100%}.grid .num{font-size:clamp(40px,5vw,58px)}.grid .num.two{font-size:clamp(32px,4vw,44px)}.grid article{animation:rise .5s var(--k) both;display:flex;flex-direction:column}.grid .pans{flex:1}
+.rank.tight li{flex-wrap:nowrap}.rank.tight li>.mk{flex:1}
+.tabs{display:flex;gap:4px;margin-top:22px;border-bottom:1.5px solid var(--line)}.tabs button{border-radius:0;padding:0 16px;font-weight:600;color:var(--dim);border-bottom:4px solid transparent;margin-bottom:-1.5px}.tabs [aria-selected=true]{color:var(--ink);border-color:var(--ink)}.poster+.opall{padding-top:20px}
+.poster .tile .cov,.poster .tile .seal{transform:none!important}
+.opn{overflow-x:clip}@media(max-width:400px){.pan .num{font-size:40px}.pan .num.two{font-size:32px}}
+/* text animation on the cards */
+.play .dec .mk>span{animation-duration:.5s!important}
+.rank b .mk>span{white-space:normal}.mk{display:inline-block;overflow:hidden;vertical-align:bottom;max-width:100%}.mk>span{display:inline-block}.dec+.dec{margin-top:16px}
+.play .mk>span{animation:up .75s calc(var(--d) + .65s + var(--w,0ms) + var(--i,0)*.32s) cubic-bezier(.2,.8,.2,1) both}
+.play .rank li{animation:fade .5s calc(var(--d) + .6s + var(--i,0)*.32s) both}
+.play .pb>p{animation:rise2 .7s calc(var(--d) + .75s) cubic-bezier(.2,.8,.2,1) both}.play .pb>.note{animation-delay:calc(var(--d) + 1.5s)}
+@keyframes up{from{transform:translateY(105%)}}@keyframes rise2{from{transform:translateY(14px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.play .seal,.deal .seal{display:none}}
 </style></head><body><div id="app"></div>
 <script src="config.js"></script>
 <script>
@@ -311,11 +348,11 @@ function ballot(o) {
     o.el.innerHTML = `<div class="${w.s}"><header class="head"><div class="wrap"><div class="row"><span>${esc(S.ko)}${w.star ? ' ★ 비밀' : ''}</span><button data-go="home">메뉴로</button></div>
       <h1>${esc(w.ko)}</h1><p class="en">${esc(w.en)}</p><p>${esc(w.d)}</p></div></header>
       <main class="wrap"><nav class="dots" aria-label="부문 이동">${o.awards.map((a, n) => `<button data-n="${n}" class="${a.s} ${o.picks[a.id]?.length ? 'full' : ''}" ${n === i ? 'aria-current="step"' : ''} aria-label="${esc(a.ko)}"></button>`).join('')}</nav>
-      ${L.map((p, n) => `<div class="slot">${cov(p, 300, w.kind)}<div><b>${esc(main(p, w.kind))}</b><span class="dim">${esc(sub(p, w.kind))}</span>
+      ${L.map((p, n) => `<div class="slot">${cov(p, 300, w.kind)}<div>${w.star ? `<span class="who ${n ? '' : 'both'}" style="margin-top:0">${n ? '2위' : '1위 (수상)'}</span>` : ''}<b>${esc(main(p, w.kind))}</b><span class="dim">${esc(sub(p, w.kind))}</span>
         ${w.fields ? `<div class="vals">${w.fields.map(f => `<label>${esc(f.l)}<input id="v${n}${f.k}" data-v="${f.k}" data-p="${n}" inputmode="decimal" maxlength="12" value="${esc(p.v?.[f.k])}"></label>`).join('')}</div>` : ''}
         <input id="n${n}" data-note="${n}" maxlength="500" style="margin-top:8px" placeholder="한마디 (선택)" aria-label="한마디" value="${esc(p.n)}">
         <button class="link" data-edit="${n}">정보 수정</button> <button class="link" data-del="${n}">빼기</button></div></div>`).join('')}
-      ${L.length < w.max ? `<button class="slot empty" data-add><i></i><span>${noun} ${L.length ? '하나 더 추가' : '고르기'}${w.max > 1 ? `<br><span class="sm">${L.length}/${w.max}</span>` : ''}</span></button>` : ''}
+      ${L.length < w.max ? `<button class="slot empty" data-add><i></i><span>${w.star && L.length ? '2위 고르기 (선택)' : `${noun} ${L.length ? '하나 더 추가' : '고르기'}`}${w.max > 1 ? `<br><span class="sm">${L.length}/${w.max}</span>` : ''}</span></button>` : ''}
       ${x ? `<p class="hint">${esc(x.a)}: 올해의 앨범 후보이기도 해요. 올해의 앨범을 받으면 이 상에서는 빠져요.</p>` : ''}<div style="height:30px"></div></main>
       <div class="nav"><div class="wrap row"><button class="sec" data-go="prev" ${i ? '' : 'disabled'}>이전</button><span class="dim">${i + 1} / ${o.awards.length}</span><button class="pri" data-go="next">${i === o.awards.length - 1 ? o.last || '검토하기' : '다음'}</button></div></div></div>`;
     if (top) scrollTo(0, 0);
@@ -341,7 +378,7 @@ const review = (awards, picks) => awards.map((w, n) => `<button class="rev ${w.s
 const filled = (awards, picks) => awards.filter(w => picks[w.id]?.length).length;
 const STACK = '<div class="stack" aria-hidden="true"><i class="us"></i><i class="c1001"></i><i class="y2026"></i></div>';
 
-const app = $('#app'), demo = /[?&]demo\b/.test(location.search), CODE = 'ma26.code', PEND = 'ma26.pending';
+const app = $('#app'), demo = /[?&]demo\b/.test(location.search) || typeof PREVIEW !== 'undefined', CODE = 'ma26.code', PEND = 'ma26.pending';
 const URL_ = typeof SHEET_URL === 'string' ? SHEET_URL.trim() : '';
 let code = store.get(CODE) || '', V = null, L = null, draft = null, xdraft = null, at = null, ALL = AWARDS, STARS = [], timer2, offline = false;
 const host = () => V?.role === 'me';
@@ -362,8 +399,9 @@ function take(d) {
     if (store.get('ma26.era') != null && store.get('ma26.era') !== d.era) { [DKEY(), 'ma26.x', PEND, 'ma26.results'].forEach(k => store.set(k, null)); draft = xdraft = null; }
     store.set('ma26.era', d.era);
   }
-  STARS = (d.surprise || []).map(a => ({ id: String(a.id).replace(/\W/g, ''), s: 'us', star: true, ko: String(a.ko || ''), en: String(a.en || ''), d: String(a.d || ''), kind: 'album', max: 1, mode: 'reveal', fields: (a.fields || []).filter(k => FIELD[k]).map(k => ({ k, l: FIELD[k][1] })) }));
+  STARS = (d.surprise || []).map(a => ({ id: String(a.id).replace(/\W/g, ''), s: 'us', star: true, ko: String(a.ko || ''), en: String(a.en || ''), d: String(a.d || ''), kind: 'album', max: 2, mode: 'reveal', fields: (a.fields || []).filter(k => FIELD[k]).map(k => ({ k, l: FIELD[k][1] })) }));
   ALL = [...STARS, ...AWARDS];
+  V.stats = cleanStats(demo ? d.stats : (d.phase === 'open' ? d.surprisePicks : d.picks?.x)?.stats);
   if (d.phase === 'open') {
     if (!draft) {
       const loc = store.get(DKEY()), srv = d.mine;
@@ -374,7 +412,7 @@ function take(d) {
   } else {
     const p = d.picks || {}; V.picks = { me: cleanPicks(p.me, AWARDS), fr: cleanPicks(p.fr, AWARDS), x: cleanPicks(p.x, STARS) };
     const l = d.live || {}, o = x => x && typeof x === 'object' ? x : {};
-    L = { cur: l.cur || null, step: o(l.step), op: o(l.op), res: o(l.res), sel: Array.isArray(l.sel) ? l.sel : [] };
+    L = { cur: l.cur || null, step: o(l.step), op: o(l.op), res: o(l.res), o: l.o && typeof l.o === 'object' ? { at: +l.o.at || 0, on: !!l.o.on } : null, sel: Array.isArray(l.sel) ? l.sel : [] };
     if (d.phase === 'done' && !demo) store.set('ma26.results', d);
   }
 }
@@ -417,7 +455,8 @@ function route() {
   if (!V) return gate();
   if (V.phase === 'done') return results();
   if (V.phase === 'live') {
-    if (host()) { const id = h.startsWith('award-') ? h.slice(6) : null, w = ALL.find(a => a.id === id);
+    if (host() && h === 'opening') { if (!L.o) { L.o = { at: 0, on: false }; L.step.stats = 1; L.cur = null; push(); } return opening(); }
+    if (host()) { if (L.o) { L.o = null; push(); } const id = h.startsWith('award-') ? h.slice(6) : null, w = ALL.find(a => a.id === id);
       if ((w ? id : null) !== L.cur) { L.cur = w ? id : null; L.sel = []; if (w && w.mode === 'reveal') L.step[id] = 1; push(); }
       w ? stage(w) : board(); scrollTo(0, 0);
     } else mirror();
@@ -445,6 +484,7 @@ function home() {
       ${changed ? '<p class="err">제출한 뒤에 바꾼 내용이 있어요. 다시 제출해야 반영돼요.</p>' : status(sub1, '나')}<p class="dim">${n}/${AWARDS.length}개 부문을 채웠어요. 시상식이 시작되기 전까지 고칠 수 있어요.</p>
       <div class="row"><button class="pri" id="mine">${n ? '이어서 하기' : '투표하기'}</button>${n ? '<button class="sec" id="rv">검토하고 제출</button>' : ''}</div></li>
     ${host() && STARS.length ? `<li><h2>비밀 부문</h2><p class="dim">${xs}/${STARS.length}개를 채웠어요. 친구에게는 이 메뉴가 보이지 않아요.</p><div><button class="sec" id="sx">비밀 부문 채우기</button></div></li>` : ''}
+    ${host() ? `<li><h2>오프닝 숫자</h2><p class="dim">${V.stats ? `저장했어요. 질문 ${opCards(V.stats).length}개가 시상식 앞에 나와요.` : '숫자 파일을 열면 시상식 앞에 오프닝이 생겨요.'} 친구에게는 이 메뉴가 보이지 않아요.</p><label class="sm">${V.stats ? '새 파일로 바꾸기' : '숫자 파일 열기'}<input type="file" id="sf" accept=".txt,.json,text/plain,application/json"></label></li>` : ''}
     <li><h2>시상식</h2>${status(other, other?.name || '친구')}
       ${host() ? `<p class="dim">${ready ? '시작하면 두 투표가 마감돼요.' : '두 사람 모두 제출하면 시작할 수 있어요.'}</p><div><button class="pri" id="start" ${ready ? '' : 'disabled'}>시상식 시작</button></div>` : '<p class="dim">두 투표가 모두 모이면 시상식이 시작되고, 이 화면이 자동으로 바뀌어요.</p>'}</li></ul>
     <div style="padding:16px 0 40px"><button class="link sm" id="out">이 기기에서 나가기</button></div></main>`;
@@ -453,6 +493,11 @@ function home() {
   const named = h => () => { if (!draft.name.trim()) { $('#name').focus(); return tell('이름을 먼저 적어 주세요.'); } location.hash = h; };
   on('mine', named('ballot')); on('rv', named('review')); on('sx', () => location.hash = 'secret');
   on('out', () => { store.set(CODE, ''); code = ''; V = null; draft = xdraft = null; route(); });
+  if ($('#sf')) $('#sf').onchange = async e => { try {
+    let s = null; try { s = cleanStats(JSON.parse(await e.target.files[0].text())); } catch { /* handled below */ }
+    if (!s) return tell('오프닝 숫자 파일이 아니에요. opening-stats.txt를 골라 주세요.');
+    take(await api('surprise', { picks: { ...xdraft, stats: s } })); home(); tell('오프닝 숫자를 저장했어요.');
+  } catch (x) { tell(why(x)); } };
   on('start', () => tell([changed && '내 투표에 다시 제출하지 않은 변경이 있어요.', xs < STARS.length && `비밀 부문 ${STARS.length - xs}개가 비어 있어요.`, '두 투표를 마감하고 시작할까요?'].filter(Boolean).join(' '), begin, '시작하기'));
 }
 function rev() {
@@ -467,7 +512,7 @@ function rev() {
   scrollTo(0, 0);
 }
 async function saveSecret() {
-  try { take(await api('surprise', { picks: xdraft })); store.set('ma26.x', null); location.hash = 'home'; tell('비밀 부문을 저장했어요.'); } catch (x) { tell(why(x)); }
+  try { take(await api('surprise', { picks: { ...xdraft, ...(V.stats && { stats: V.stats }) } })); store.set('ma26.x', null); location.hash = 'home'; tell('비밀 부문을 저장했어요.'); } catch (x) { tell(why(x)); }
 }
 
 // ---------- Ceremony ----------
@@ -490,16 +535,17 @@ async function begin() {
   const urls = [...new Set(ALL.flatMap(entries).flatMap(p => p.c ? [coverUrl(p.c, 600), coverUrl(p.c, 300)] : []))]; let k = 0;
   const one = u => new Promise(r => { const i = new Image(), t = setTimeout(r, 12000); i.onload = i.onerror = () => { clearTimeout(t); r(); }; i.src = u; }).then(() => { const e = $('#pc'); if (e) e.textContent = `${++k} / ${urls.length}`; });
   const q = [...urls]; await Promise.all(Array.from({ length: 6 }, async () => { while (q.length) await one(q.shift()); }));
-  location.hash === '#board' ? route() : location.hash = 'board';
+  location.hash === '#opening' ? route() : location.hash = 'opening';
 }
 const art = (w, size) => { const r = winners(w); return !r.length ? '<span class="cov"><span class="alt">수상작 없음</span></span>' : r.length > 1 ? `<span class="duo">${r.map(p => cov(p, size, w.kind)).join('')}</span>` : cov(r[0], size, w.kind); };
 const names = w => winners(w).map(p => esc(main(p, w.kind))).join(' / ') || '수상작 없음';
 const bands = f => Object.entries(SECTIONS).map(([k, S]) => `<section class="band ${k}"><div class="wrap"><h2>${esc(S.ko)}</h2><div class="board">${ALL.filter(w => w.s === k).map(f).join('')}</div></div></section>`).join('');
 function board() {
   const n = nDone(), T = host() ? 'button' : 'div';
-  app.innerHTML = `<div class="wrap bar"><h1>2026 시상식</h1><div class="row"><span class="dim">${n} / ${ALL.length}</span>${host() && n === ALL.length ? '<button class="pri" id="fin">시상식 마치기</button>' : ''}</div></div>${host() ? '' : '<p class="wrap dim sm">봉투가 열리면 이 화면도 따라 바뀌어요.</p>'}` +
+  app.innerHTML = `<div class="wrap bar"><h1>2026 시상식</h1><div class="row">${host() ? '<button class="link" id="opn">오프닝</button>' : ''}<span class="dim">${n} / ${ALL.length}</span>${host() && n === ALL.length ? '<button class="pri" id="fin">시상식 마치기</button>' : ''}</div></div>${host() ? '' : '<p class="wrap dim sm">봉투가 열리면 이 화면도 따라 바뀌어요.</p>'}` +
     bands(w => `<${T} class="tile" data-w="${w.id}">${done(w) ? `${art(w, 300)}<p><b>${esc(w.ko)}</b><span class="dim">${names(w)}</span></p>` : `<span class="seal"><span class="big ${w.ko.split(' ').some(x => x.length > 6) ? 'long' : ''}">${esc(w.ko)}</span><small>${esc(w.en)}</small></span>`}</${T}>`);
   app.onclick = host() ? e => { const b = e.target.closest('[data-w]'); if (b) location.hash = 'award-' + b.dataset.w; } : null;
+  if ($('#opn')) $('#opn').onclick = () => location.hash = 'opening';
   if ($('#fin')) $('#fin').onclick = () => tell('시상식을 마칠까요? 이제부터 이 사이트에는 결과 페이지만 보여요.', async () => {
     if (demo) { V.phase = 'done'; return route(); }
     note('결과를 저장하는 중…');
@@ -511,19 +557,23 @@ function card(w, p, state, i) {
   const seal = `<span class="seal"><span class="big">${w.mode === 'reveal' && !w.star ? esc(p.by.map(who).join(' + ')) + '의 선택' : esc(w.ko)}</span><small>${state === 'shut' && host() ? '눌러서 공개' : ''}</small></span>`;
   const T = state === 'shut' && host() ? 'button' : 'div';
   return `<div class="win"><${T} ${T === 'button' ? `data-open="${i}"` : ''} class="rec ${state}"><span class="disc"></span>${cov(p, 600, w.kind)}${state === 'open' ? '' : seal}</${T}>
-    ${state === 'shut' ? '' : `<div class="cap"><h2>${esc(main(p, w.kind))}</h2><p>${esc(w.kind === 'song' ? [p.a, p.al].filter(Boolean).join(' · ') : sub(p, w.kind))}</p>${chips(p, w)}${f ? `<div class="stats">${f}</div>` : ''}${p.q.map(([b, t]) => `<q>${esc(t)}</q>${w.star ? '' : `<span class="dim sm">${esc(who(b))}</span>`}`).join('')}</div>`}</div>`;
+    ${state === 'shut' ? '' : `<div class="cap"><h2>${esc(main(p, w.kind))}</h2><p>${esc(w.kind === 'song' ? [p.a, p.al].filter(Boolean).join(' · ') : sub(p, w.kind))}</p>${chips(p, w)}${f ? `<div class="stats">${f}</div>` : ''}${p.q.map(([b, t]) => `<q>${esc(t)}</q>${p.by.length > 1 ? `<span class="dim sm">${esc(who(b))}</span>` : ''}`).join('')}</div>`}</div>`;
 }
+// Second place in a surprise award: a smaller strip that follows the winner on its own
+const facts = (w, p) => (w.fields || []).filter(x => p.v?.[x.k]).map(x => `${x.k === 'me' ? who(0) : x.k === 'fr' ? who(1) : x.l} ${p.v[x.k]}`).join(' · ');
+const runner = (w, p, state) => `<div class="runner ${state}" ${state === 'wait' ? 'aria-hidden="true"' : ''}>${cov(p, 300, w.kind)}<div><span class="who">2위</span><b>${esc(main(p, w.kind))}</b><span class="dim sm">${esc(sub(p, w.kind))}</span><span class="sm">${esc(facts(w, p))}</span>${p.q.map(([, t]) => `<span class="q dim sm">“${esc(t)}”</span>`).join('')}</div></div>`;
 function stage(w, play) {
   const E = entries(w), fin = done(w), H = host(), op = L.op[w.id] || []; let body, foot = '';
   if (!E.length) body = `<p>후보가 없는 부문이에요.</p>${fin || !H ? '' : '<button class="pri" id="skip">수상작 없음으로 넘어가기</button>'}`;
+  else if (w.star) body = `<div class="starbox"><div class="wins">${card(w, E[0], op[0] ? (play === 0 ? 'play' : 'open') : 'shut', 0)}</div>${E[1] ? runner(w, E[1], op[0] ? (play === 0 ? 'enter' : '') : 'wait') : ''}</div>`;
   else if (w.mode === 'reveal') body = `<div class="wins ${E.length > 1 ? 'two' : ''}">${E.map((p, i) => card(w, p, op[i] ? (play === i ? 'play' : 'open') : 'shut', i)).join('')}</div>`;
   else if (fin) { const W = winners(w); body = `<div class="wins ${W.length > 1 ? 'two' : ''}">${W.map(p => card(w, p, play === 'all' ? 'play' : 'open')).join('')}</div>`; if (H) foot = '<button class="link" id="again">다시 정하기</button>'; }
   else if (!L.step[w.id]) body = H ? `<button class="pri" id="show">후보 ${E.length}${{ album: '장', song: '곡', artist: '팀' }[w.kind]} 공개</button>` : '';
   else {
     const get = id => winners(ALL.find(a => a.id === id)), champ = w.id === 'watch' ? get('aoty') : [], owner = w.id === 'aoty' ? get('watch') : [];
-    body = `<div class="noms">${E.map((p, i) => { const out = champ.some(c => same(c, p, 'artist')), warn = owner.some(c => same(c, p, 'artist'));
-      return `<button class="nom" data-i="${i}" aria-pressed="${L.sel.includes(i)}" ${out || !H ? 'disabled' : ''} ${out ? '' : 'style="opacity:1"'}>${cov(p, 300, w.kind)}${chips(p, w)}<b style="display:block;line-height:1.3">${esc(main(p, w.kind))}</b><span class="dim sm">${esc(sub(p, w.kind))}</span>${out ? '<p class="q">올해의 앨범 수상자라 제외</p>' : ''}${warn ? '<p class="q">다음 앨범 주세요상 수상자예요. 고르면 그 상은 다시 정해야 해요.</p>' : ''}${p.q.map(([, t]) => `<p class="q">“${esc(t)}”</p>`).join('')}</button>`; }).join('')}</div>
-      <p class="dim">함께 이야기하고 수상작을 고르세요. 공동 수상이면 두 개를 고르면 돼요.</p>`;
+    body = `<div class="noms ${play === 'noms' ? 'deal' : ''}">${E.map((p, i) => { const out = champ.some(c => same(c, p, 'artist')), warn = owner.some(c => same(c, p, 'artist'));
+      return `<button class="nom" data-i="${i}" style="--d:${450 + i * 150}ms${out ? '' : ';opacity:1'}" aria-pressed="${L.sel.includes(i)}" ${out || !H ? 'disabled' : ''}>${play === 'noms' ? `<span class="peel">${cov(p, 300, w.kind)}<span class="seal"></span></span>` : cov(p, 300, w.kind)}<span class="nc">${chips(p, w)}<b style="display:block;line-height:1.3">${esc(main(p, w.kind))}</b><span class="dim sm">${esc(sub(p, w.kind))}</span>${out ? '<span class="q">올해의 앨범 수상자라 제외</span>' : ''}${warn ? '<span class="q">다음 앨범 주세요상 수상자예요. 고르면 그 상은 다시 정해야 해요.</span>' : ''}${p.q.map(([b, t]) => `<span class="q">“${esc(t)}”${p.by.length > 1 ? ` ${esc(who(b))}` : ''}</span>`).join('')}</span></button>`; }).join('')}</div>
+      <p class="dim after">함께 이야기하고 수상작을 고르세요. 공동 수상이면 두 개를 고르면 돼요.</p>`;
     if (H) foot = `<button class="pri" id="fix" ${L.sel.length ? '' : 'disabled'}>${L.sel.length > 1 ? '공동 수상 확정' : '수상 확정'}</button>`;
   }
   app.innerHTML = `<div class="stage ${w.s}"><div class="wrap bar" style="width:100%">${H ? '<button class="link" id="back">보드로</button>' : '<span></span>'}<span class="dim">${esc(SECTIONS[w.s].ko)}</span></div>
@@ -531,29 +581,102 @@ function stage(w, play) {
   app.onclick = !H ? null : e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (b.id === 'back') location.hash = 'board';
-    else if (b.id === 'show') { L.step[w.id] = 1; push(); stage(w); }
+    else if (b.id === 'show') { L.step[w.id] = 1; push(); const t = snap(); stage(w, 'noms'); glide(t); }
     else if (b.id === 'skip') { L.res[w.id] = []; push(); location.hash = 'board'; }
-    else if (d.open) { const o = E.map((_, i) => op[i] || +d.open === i ? 1 : 0); L.op[w.id] = o; if (o.every(Boolean)) L.res[w.id] = E.map((_, i) => i); push(); stage(w, +d.open); }
+    else if (d.open) { const o = (w.star ? [E[0]] : E).map((_, i) => op[i] || +d.open === i ? 1 : 0); L.op[w.id] = o; if (o.every(Boolean)) L.res[w.id] = w.star ? [0] : E.map((_, i) => i); push(); const t = snap(); stage(w, +d.open); glide(t, true); }
     else if (d.i) { const i = +d.i; L.sel = L.sel.includes(i) ? L.sel.filter(x => x !== i) : [...L.sel, i].slice(-2); const y = scrollY; push(); stage(w); scrollTo(0, y); $(`[data-i="${i}"]`).focus({ preventScroll: true }); }
     else if (b.id === 'again') { delete L.res[w.id]; L.sel = []; L.step[w.id] = 1; push(); stage(w); }
     else if (b.id === 'fix') { const W = L.sel.map(i => E[i]); L.res[w.id] = L.sel; L.sel = [];
       if (w.id === 'aoty' && winners(ALL.find(a => a.id === 'watch')).some(c => W.some(p => same(c, p, 'artist')))) { delete L.res.watch; L.step.watch = 1; }
-      push(); stage(w, 'all'); scrollTo(0, 0); }
+      push(); const t = snap(); stage(w, 'all'); scrollTo(0, 0); glide(t); }
   };
 }
+// Slides the title from where it was, so the page doesn't jump when nominees or winners appear
+const top_ = e => e.getBoundingClientRect().top;
+const moving = () => [$('.stage h1')?.parentElement, ...document.querySelectorAll('.wins>.win')].filter(Boolean);
+const snap = () => moving().map(top_);
+function glide(from, sleeves) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  moving().slice(0, sleeves ? undefined : 1).map((el, i) => [el, from[i] - top_(el)]).forEach(([el, d]) => { if (Math.abs(d) > 1) el.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 1200, easing: 'cubic-bezier(.45,.05,.2,1)' }); });
+}
 // The other screen: shows whatever your device has open
-function mirror(play) { const w = ALL.find(a => a.id === L.cur); w ? stage(w, play) : board(); }
+function mirror(play) { if (L.o) return opening(); const w = ALL.find(a => a.id === L.cur); w ? stage(w, play) : board(); }
 function follow(old) {
+  if (L.o || old?.o) { const moved = JSON.stringify(L.o) !== JSON.stringify(old?.o); if (moved) { mirror(); if (L.o?.on) countUp(); if (!L.o || L.o.at !== old?.o?.at) scrollTo(0, 0); } return; }
   const id = L.cur; if (id !== old?.cur) { mirror(); return scrollTo(0, 0); }
   const a = L.op[id] || [], b = old.op[id] || [], i = a.findIndex((x, k) => x && !b[k]);
-  mirror(i >= 0 ? i : L.res[id] && !old.res[id] ? 'all' : undefined);
+  const t = snap(); mirror(i >= 0 ? i : L.res[id] && !old.res[id] ? 'all' : id && L.step[id] && !old.step[id] ? 'noms' : undefined); glide(t, i >= 0);
 }
-function results() {
-  app.innerHTML = `<div class="poster"><header class="wrap head1"><h1>2026 INFONET Music Awards</h1><p class="dim">${esc(who(0))} × ${esc(who(1))}</p></header>${bands(w => `<div class="tile">${art(w, 300)}<small>${esc(w.ko)}</small><p>${names(w)}</p></div>`)}</div>
+// ---------- Opening: title, a few numbers about this year, then the awards ----------
+const nf = (n, d = 0) => n.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const num = (n, unit, dec = 0, cls = '') => `<div class="nr"><b class="num ${cls}" data-n="${n}" data-d="${dec}">${nf(n, dec)}</b><span class="unit">${unit}</span></div>`;
+const mask = h => `<span class="mk"><span>${h}</span></span>`;
+const rows = (l, unit, down) => `<ol class="rank ${down ? 'tight' : ''}">${l.map(([t, n], i) => `<li style="--i:${down ? l.length - 1 - i : i}">${mask(esc(t))}<b>${mask(esc(n) + unit)}</b></li>`).join('')}</ol>`;
+const hist = d => { const m = Math.max(...d); return `<div class="hist" role="img" aria-label="별점 분포">${d.map((n, i) => `<i style="height:${Math.max(n / m * 100, n ? 2 : 0)}%"></i>`).join('')}</div><div class="axis"><span>0.5</span><span>5.0</span></div>`; };
+// Reads a numbers file safely: anything missing or malformed is rejected
+function cleanStats(s) {
+  try {
+    const N = (v, max = 1e6) => { const n = Number(v); if (!Number.isFinite(n) || n < 0 || n > max) throw 0; return n; }, T = v => String(v ?? '').slice(0, 60);
+    const two = (a, f) => [f(a[0]), f(a[1])], list = l => l.slice(0, 5).map(([t, n]) => [T(t), N(n)]), t = s.together, g = s.genres;
+    return { sample: two(s.sample || [], Boolean), all: two(s.all, N), fresh: two(s.fresh, N), other: two(s.other, N), avg: two(s.avg, v => N(v, 5)), rated: two(s.rated || [0, 0], N),
+      dist: two(s.dist, d => { if (d.length !== 10) throw 0; return d.map(v => N(v)); }), dec: two(s.dec, d => d.slice(0, 2).map(([y, n]) => [N(y, 2100), N(n)])), artists: two(s.artists, list),
+      genres: g ? { n: two(g.n, N), lands: g.lands ? two(g.lands, N) : null, top: two(g.top, list) } : null,
+      together: { sample: !!t.sample, n: N(t.n), both: N(t.both), fresh: N(t.fresh), book: N(t.book), loved: N(t.loved), perfect: N(t.perfect), same: N(t.same), near: N(t.near, 100), gap: N(t.gap, 5).toFixed(2), dec: N(t.dec, 2100), genre: T(t.genre) } };
+  } catch { return null; }
+}
+function opCards(s) {
+  const two = f => [0, 1].map(i => ({ h: who(i), sample: s.sample[i], body: f(i) })), t = s.together;
+  return [
+    { q: '올해 앨범을 몇 장이나 들었을까?', p: two(i => `${num(s.all[i], '장')}<p>올해 들은 정규 앨범</p><div class="gap"></div>${num(s.fresh[i], '장', 0, 'two')}<p>그중 2026년 신보</p><p class="note">라이브, 컴필레이션, 리믹스는 따로 ${s.other[i]}장</p>`) },
+    { q: '올해 누가 더 후했을까?', p: two(i => `${num(s.avg[i], '점', 2)}<p>올해 들은 앨범의 평균 별점</p>${hist(s.dist[i])}${s.rated[i] ? `<p class="note">별점을 매긴 ${nf(s.rated[i])}장 기준</p>` : ''}`) },
+    { q: '올해 어느 시대를 가장 많이 들었을까?', p: two(i => s.dec[i].map(([y, n], k) => `<div class="dec" style="--w:${k ? 0 : 400}ms"><p>${mask(k ? '2위' : '1위')}</p><div class="nr">${mask(`<b class="num ${k ? 'two' : ''}" data-n="${y}" data-from="1900" data-w="${k ? 0 : 400}" data-plain>${y}</b><span class="unit">년대</span>`)}</div><p>${mask(n + '장')}</p></div>`).join('')) },
+    { q: '올해 가장 많이 들은 아티스트는?', p: two(i => rows(s.artists[i], '장', true)) },
+    s.genres && { q: '올해 누가 더 넓게 들었을까?', p: two(i => `${num(s.genres.n[i], '개')}<p>올해 들은 장르 수</p>${rows(s.genres.top[i], '장', true)}${s.genres.lands ? `<p class="note">${s.genres.lands[i]}개 나라와 지역의 음악</p>` : ''}`) },
+    { q: '올해 우리는 얼마나 통했을까?', p: [
+      { h: '함께 들은 앨범', sample: t.sample, body: `${num(t.n, '장')}${rows([['1001 앨범', t.book], ['2026년 신보', t.fresh], ['둘 다 4점 이상', t.loved], ['둘 다 만점', t.perfect]], '장')}` },
+      { h: '별점까지 같은 앨범', sample: t.sample, body: `${num(t.same, '장')}${rows([['반 개 이내로 비슷', t.near + '%'], ['평균 별점 차이', t.gap + '점'], ['가장 잘 통한 시대', t.dec + '년대'], ['가장 잘 통한 장르', t.genre]], '')}<p class="note">둘 다 별점을 매긴 ${nf(t.both)}장 기준</p>` }] },
+  ].filter(Boolean);
+}
+const panel = (p, i, cover, play) => `<section class="pan ${i ? 'c1001' : 'us'} ${play ? 'play' : ''}" style="--d:${i * 350}ms"><h2>${esc(p.h)}</h2>${p.sample ? '<span class="tag">샘플 숫자</span>' : ''}<div class="pb">${p.body}</div>${cover ? `<div class="seal"><span class="big">${esc(p.h)}</span><span class="big qm">?</span></div>` : ''}</section>`;
+const statGrid = C => `<div class="grid">${C.map((c, n) => `<article style="--k:${n * 120}ms"><h3>${esc(c.q)}</h3><div class="pans">${c.p.map((p, m) => panel(p, m)).join('')}</div></article>`).join('')}</div>`;
+function opening() {
+  const C = V.stats ? opCards(V.stats) : [], S = ['title', ...(C.length ? ['part1', ...C.keys(), 'sum'] : []), 'part2'], H = host();
+  const i = Math.min(L.o.at, S.length - 1), k = S[i], on = L.o.on, end = () => location.hash = 'board';
+  const go = (n, show = false) => { L.o = { at: n, on: show }; push(); opening(); if (show) countUp(); else scrollTo(0, 0); };
+  const btn = (id, t, c = 'pri') => H ? `<button class="${c}" id="${id}">${t}</button>` : '';
+  let html;
+  if (k === 'title') html = `<div class="stage slide"><main class="wrap mid" style="width:100%"><h1>2026<br>INFONET<br>Music Awards</h1>${STACK}${btn('nx', '시작하기')}</main></div>`;
+  else if (k === 'part1' || k === 'part2') html = `<div class="stage slide ${k === 'part1' ? 'c1001' : 'us'} fill"><main class="wrap mid" style="width:100%">${C.length ? `<p class="names">${k === 'part1' ? '1부' : '2부'}</p>` : ''}<h1>${k === 'part1' ? '숫자로 보는<br>우리의 2026' : '이제<br>시상식입니다'}</h1><p>${k === 'part1' ? '먼저 맞혀 보고, 하나씩 공개해요.' : `봉투 ${ALL.length}개가 기다리고 있어요.`}</p>${btn('nx', k === 'part1' ? '첫 번째 질문' : '봉투 열러 가기')}</main></div>`;
+  else if (k === 'sum') html = `<main class="wrap opall"><h1>숫자로 보는 우리의 2026</h1>${statGrid(C)}<div class="row">${btn('pv', '이전', 'sec')}${btn('nx', '다음')}</div></main>`;
+  else html = `<div class="stage opn"><div class="wrap bar" style="width:100%">${btn('sk', '건너뛰기', 'link')}<span class="dim">${k + 1} / ${C.length}</span>${btn('al', '한 번에 보기', 'link')}</div><main class="wrap mid" style="width:100%"><h1>${esc(C[k].q)}</h1><div class="pans">${C[k].p.map((p, m) => panel(p, m, true, on)).join('')}</div><div class="row">${btn('pv', '이전', 'sec')}${btn('nx', on ? (k < C.length - 1 ? '다음' : '한눈에 보기') : '공개')}</div></main></div>`;
+  app.innerHTML = html; app.onclick = null; if (!H) return;
+  const set = (id, f) => { const e = $('#' + id); if (e) e.onclick = f; };
+  set('nx', () => typeof k === 'number' && !on ? go(i, true) : i < S.length - 1 ? go(i + 1) : end());
+  set('pv', () => go(i - 1)); set('sk', () => go(S.indexOf('part2'))); set('al', () => go(S.indexOf('sum')));
+}
+function countUp() {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  document.querySelectorAll('.pan').forEach((p, i) => p.querySelectorAll('.num[data-n]').forEach(e => {
+    const to = +e.dataset.n, d = +(e.dataset.d || 0), a = +(e.dataset.from || 0), show = v => e.textContent = 'plain' in e.dataset ? Math.round(v) : nf(v, d), t0 = performance.now() + 350 + i * 350 + +(e.dataset.w || 0), f = t => { if (!e.isConnected) return; const k = Math.min(1, Math.max(0, (t - t0) / ('plain' in e.dataset ? 600 : 1000))); show(a + (to - a) * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(f); };
+    show(a); requestAnimationFrame(f);
+  }));
+}
+// Invented numbers for the demo on the site
+const demoStats = () => ({ sample: [true, true], rated: [0, 0], all: [486, 451], fresh: [97, 88], other: [32, 24], avg: [3.71, 3.52], dist: [[0, 1, 4, 12, 31, 74, 122, 141, 72, 29], [1, 3, 8, 19, 42, 86, 128, 103, 45, 16]],
+  dec: [[[1970, 148], [2020, 121]], [[1970, 139], [1980, 102]]], artists: [[['Velvet Ladder', 7], ['미온', 6], ['Northpool', 5], ['Glass Bus', 5], ['한여름밤', 4]], [['Northpool', 6], ['Oda Marsh', 5], ['초록불', 5], ['The Corner Sinks', 4], ['Ines Calloway', 4]]],
+  genres: { lands: [38, 31], n: [18, 16], top: [[['Art Rock', 41], ['Soul', 33], ['Indie Rock', 29], ['K-Pop', 24], ['Folk Rock', 22]], [['Art Rock', 38], ['Synthpop', 30], ['Shoegaze', 27], ['House', 21], ['J-Pop', 19]]] },
+  together: { sample: true, both: 215, book: 193, n: 402, fresh: 61, loved: 173, perfect: 14, same: 128, near: 81, gap: '0.42', dec: 1990, genre: 'Dream Pop' } });
+// Results: the winners, with this year's numbers on a second tab
+function results(tab = 'win') {
+  const tabs = V.stats ? `<div class="tabs" role="tablist">${[['win', '수상 결과'], ['num', '숫자로 보는 2026']].map(([k, t]) => `<button role="tab" id="t-${k}" aria-selected="${k === tab}" data-tab="${k}">${t}</button>`).join('')}</div>` : '';
+  const head = `<header class="wrap head1"><h1>2026 INFONET Music Awards</h1>${tabs}</header>`;
+  app.onclick = e => { const b = e.target.closest('[data-tab]'); if (b && b.dataset.tab !== tab) { results(b.dataset.tab); $('#t-' + b.dataset.tab).focus({ preventScroll: true }); } };
+  if (tab === 'num') { app.innerHTML = `<div class="poster">${head}</div><main class="wrap opall">${statGrid(opCards(V.stats))}</main>`; return scrollTo(0, 0); }
+  app.innerHTML = `<div class="poster">${head}${bands(w => `<div class="tile">${art(w, 300)}<small>${esc(w.ko)}</small><p>${names(w)}</p></div>`)}</div>
     <main class="wrap" style="padding-bottom:50px"><h2 style="font-size:34px;margin:30px 0 16px">전체 기록</h2>${ALL.map(w => { const R = winners(w), rest = entries(w).filter(p => !R.some(r => same(r, p, w.kind)));
       const line = p => `${esc(main(p, w.kind))}${w.kind === 'artist' ? '' : ' · ' + esc(p.a)}`;
       const notes = entries(w).flatMap(p => p.q.map(([b, t]) => `<p class="dim sm">“${esc(t)}” ${w.star ? '' : esc(who(b)) + ', '}${esc(main(p, w.kind))}</p>`)).join('');
-      return `<div class="log ${w.s}"><div><h3>${esc(w.ko)}</h3><span class="dim sm">${esc(w.en)}</span></div><div><b>${R.map(line).join('<br>') || '수상작 없음'}</b>${rest.length ? `<p class="dim sm">다른 후보: ${rest.map(line).join(', ')}</p>` : ''}${notes}</div></div>`; }).join('')}
+      return `<div class="log ${w.s}"><div><h3>${esc(w.ko)}</h3><span class="dim sm">${esc(w.en)}</span></div><div><b>${R.map(line).join('<br>') || '수상작 없음'}</b>${rest.length ? `<p class="dim sm">${w.star ? '2위' : '다른 후보'}: ${rest.map(line).join(', ')}</p>` : ''}${notes}</div></div>`; }).join('')}
     ${offline ? '<p class="dim sm">연결이 안 돼서 이 기기에 저장된 결과를 보여 주고 있어요.</p>' : ''}</main>`;
   scrollTo(0, 0);
 }
@@ -563,15 +686,15 @@ function demoView() {
   const C = ['#e4572e', '#2e86ab', '#f3a712', '#a8327e', '#3d5a80', '#d8d2c4', '#5b8e7d', '#c33149', '#f5cb5c', '#4a4e69', '#ee9b9b', '#1d7874'];
   const alb = i => { i %= 12; const [t, a] = N[i].split('|'), x = C[i], y = C[(i * 5 + 3) % 12], sh = [`<circle cx="100" cy="110" r="62" fill="${y}"/>`, `<path d="M0 150 L70 60 L120 120 L160 80 L200 150V200H0z" fill="${y}"/>`, `<path d="M30 30h140v36H30zM30 84h140v36H30zM30 138h140v36H30z" fill="${y}"/>`, `<path d="M100 20 180 180H20z" fill="${y}"/>`][i % 4];
     return { t, a, y: String(1966 + i * 5), c: 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="${x}"/>${sh}</svg>`), n: '', v: {} }; };
-  const X = [1, 2, 3].map(i => ({ id: 'x' + i, ko: `비밀 부문 ${i}`, en: `Surprise ${i}`, d: '여기에는 Google 시트에 적어 둔 부문이 나와요', fields: ['me', 'fr'] })), me = {}, fr = {}, x = {};
+  const X = [1, 2, 3].map(i => ({ id: 'x' + i, ko: `비밀 부문 ${i}`, en: `Surprise ${i}`, d: '여기에는 Google 시트에 적어 둔 부문이 나와요', fields: i === 2 ? ['me', 'fr', 'avg'] : ['me', 'fr'] })), me = {}, fr = {}, x = {};
   AWARDS.forEach((w, k) => { me[w.id] = Array.from({ length: w.max }, (_, j) => alb(k + 3 + j * 3)); fr[w.id] = Array.from({ length: w.max }, (_, j) => alb(k + 3 + j * 4 + (w.max > 1 ? 0 : 5))); if (w.s === 'y2026') [me, fr].forEach(p => p[w.id].forEach(q => q.y = '2026')); });
-  X.forEach((w, k) => x[w.id] = [{ ...alb(k), v: { me: '4.5', fr: '2.0' } }]);
+  X.forEach((w, k) => x[w.id] = [{ ...alb(k), v: { me: '4.5', fr: '2.0', avg: '3.41' }, n: k ? '' : '여기에는 한마디가 나와요' }, { ...alb(k + 7), v: { me: '4.0', fr: '2.0', avg: '3.52' } }]);
   me.aoty1001[0].n = '첫 곡부터 끝까지 한 번도 안 넘겼다'; fr.repeat[0].n = '출근길마다 들었음';
-  return { role: 'me', phase: 'live', rev: 1, me: { name: '나' }, fr: { name: '친구' }, surprise: X, picks: { me, fr, x }, live: {} };
+  return { role: 'me', phase: 'live', rev: 1, me: { name: '나' }, fr: { name: '친구' }, surprise: X, picks: { me, fr, x }, live: {}, stats: typeof PREVIEW === 'object' ? PREVIEW : demoStats() };
 }
 addEventListener('hashchange', route);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && V && !demo && V.phase !== 'done' && !(host() && V.phase === 'live')) refresh(); });
-if (demo) { take(demoView()); route(); }
+if (demo) { take(demoView()); location.hash ? route() : location.hash = 'opening'; }
 else if (code && URL_) { app.innerHTML = '<main class="wrap hero"><p>불러오는 중…</p></main>'; refresh(true).then(tick); }
 else { gate(); tick(); }
 </script></body></html>
